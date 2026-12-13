@@ -378,6 +378,7 @@ const CONFIG = {
   LOCAL_CSV: "data.csv",
   REFRESH_MIN: 5
 };
+const SHARE_URL = "https://mpch.s.gy/tablero";
 const qp = new URLSearchParams(location.search);
 if (qp.get("sheet")) CONFIG.SHEET_ID = qp.get("sheet");
 if (qp.get("tab")) CONFIG.SHEET_TAB = qp.get("tab");
@@ -667,9 +668,10 @@ function applyURL(){
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2400);}
 async function share(){
   syncURL();
-  const data={title:"Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030",text:`Tablero de Gestión de Compromisos MPCH · ${filtered().length} compromisos en esta vista`,url:location.href};
+  const link=SHARE_URL+location.search;
+  const data={title:"Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030",text:"Tablero de Gestión de Compromisos · Municipalidad Provincial de Chachapoyas",url:link};
   try{ if(navigator.share){await navigator.share(data);return;} }catch(e){ if(e&&e.name==="AbortError")return; }
-  try{await navigator.clipboard.writeText(location.href);toast("Enlace copiado. Incluye los filtros aplicados.");}
+  try{await navigator.clipboard.writeText(link);toast("Enlace copiado: "+link.replace("https://",""));}
   catch(e){toast("No se pudo copiar el enlace.");}
 }
 
