@@ -1,6 +1,6 @@
 # Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · versión 4.2
 
-Aplicación web estática (HTML/CSS/JS), pensada primero para celular, que se actualiza sola desde Google Sheets.
+Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se actualiza sola desde Google Sheets.
 
 ## Archivos
 - `index.html`: la aplicación.
@@ -10,17 +10,33 @@ Aplicación web estática (HTML/CSS/JS), pensada primero para celular, que se ac
 ## Publicar en GitHub Pages
 1. Suba todo el contenido de esta carpeta (incluida `assets/`) a la raíz de un repositorio.
 2. Settings > Pages > Source: «Deploy from a branch» > `main` / `(root)`.
+3. Quedará en `https://SU-USUARIO.github.io/NOMBRE-REPO/`.
 
 ## Datos (Google Sheets)
 - La hoja debe estar compartida como «Cualquier persona con el enlace: lector».
-- Fila 1: `codigo, compromiso, dimensiones, fuente, detalle_fuente, organos_municipales, actores_externos, prioridad_semestres` (el orden no importa; sí los nombres).
-- Valores múltiples separados por `;`.
+- Fila 1: `codigo, compromiso, dimensiones, fuente, detalle_fuente, organos_municipales, actores_externos, prioridad_semestres`. El orden de las columnas no importa; sí los nombres.
+- Valores múltiples separados por `;`. Semestres: `2027-I a 2028-II`, `2029-I en adelante`.
 - Se actualiza al abrir, cada 5 minutos, al volver a la pestaña, al recuperar internet y con el botón de actualizar.
-- Respaldo opcional: `data.csv` junto a `index.html`. Otra hoja: `?sheet=ID&tab=Matriz`.
+- Respaldo opcional: `data.csv` (descarga de la hoja) junto a `index.html`.
+- Otra hoja: edite `SHEET_ID` o use `?sheet=ID&tab=Matriz`.
 
-## Cambios de la versión 4.2
-- Se eliminaron el contador «N de N compromisos», el texto «Ordenados según la matriz» y los botones CSV e Imprimir. Se conserva el buscador.
-- La ficha completa ya no repite «Órganos municipales»: todos los órganos aparecen en «Responsables» de la tarjeta.
+## Novedades de la versión 4.0
+- Paleta institucional: azul #00528C y celeste #ADDAF6 como principales; navy #202B43, gris #8D9DA6 y naranja #F6A117 como complementarios.
+- Celular: barra inferior (Inicio, Compromisos, Filtros), buscador fijo sobre la lista, tarjetas por compromiso, panel de filtros a pantalla completa.
+- Tableta: panel de filtros lateral. Escritorio: filtros fijos a la izquierda y tabla.
+- «Compartir»: genera un enlace que conserva los filtros (ej.: los compromisos de un órgano) para enviarlo por WhatsApp.
+- Al aplicar un filtro, la página baja al inicio de la lista de compromisos.
+- Impresión A4 horizontal con logo, fecha y filtros aplicados.
 
 ## Privacidad
 Cualquiera con el enlace de la página o de la hoja puede ver su contenido. Publique solo información que pueda difundirse.
+
+## Cambios de la versión 4.2
+- Nuevo nombre: Tablero de Gestión de Compromisos (subtítulo: Gobierno Provincial 2027–2030).
+- Se eliminó la sección de estadísticas («Panorama de compromisos») para simplificar la presentación.
+- En celular, la tarjeta muestra código, fuente, compromiso, dimensión, página y responsables; «Ver ficha completa» incluye órganos municipales, actores externos e intervención por semestres.
+
+## Cambios de la versión 4.2
+- El código de cada compromiso pasó a un texto pequeño y gris; el protagonismo lo tiene el título. En la tabla desapareció la columna «Código» (el código sigue en la búsqueda).
+- La primera pantalla ya no lista los compromisos: muestra una guía para elegir fuente, órgano o palabra clave, con la opción «Ver los N compromisos». Al quitar el último filtro se vuelve a esa pantalla.
+- El enlace compartido conserva los filtros (`?f=`, `?o=`, `?q=`…) y la opción de ver todos (`?all=1`).

@@ -9,8 +9,8 @@
 <style>
 :root{
  --azul:#00528C;--azul-75:#407DA9;--azul-55:#73A0C0;--azul-35:#A5C2D7;--azul-20:#CCDCE8;--azul-dk:#003B66;
- --celeste:#ADDAF6;--celeste-55:#D3ECFA;--celeste-35:#E6F4FC;--celeste-20:#F2F9FE;
- --navy:#202B43;--navy-75:#4D566A;--navy-55:#7B8394;
+ --celeste:#ADDAF6;--celeste-75:#C1E3F8;--celeste-55:#D3ECFA;--celeste-35:#E6F4FC;--celeste-20:#F2F9FE;
+ --navy:#202B43;--navy-75:#4D566A;--navy-55:#7B8394;--navy-20:#D2D5DA;--navy-10:#E9EAED;
  --gris:#8D9DA6;--gris-75:#A4B1B8;--gris-35:#D0D8DC;--gris-20:#E3E8EA;
  --naranja:#F6A117;--naranja-75:#F9BC5C;--naranja-35:#FDD9A2;--naranja-20:#FEECD0;
  --fondo:#F2F7FB;--ok:#2E8F5B;--err:#B8352A;
@@ -29,6 +29,7 @@ h1,h2,h3,p{margin:0}
 button{font-family:inherit}
 :focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
 
+/* Barra de aplicación */
 .appbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--gris-20);box-shadow:0 1px 10px rgba(0,82,140,.08)}
 .bar-in{display:flex;align-items:center;gap:8px;height:var(--appbar)}
 .logo{height:36px;width:auto;display:block}
@@ -47,6 +48,7 @@ button{font-family:inherit}
 .banner.err{background:#FBE9E7;border-color:var(--err)}
 .banner[hidden]{display:none}
 
+/* Portada */
 .hero{background:linear-gradient(135deg,var(--azul) 0%,#0B4577 55%,var(--navy) 130%);color:#fff;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(173,218,246,.35),rgba(173,218,246,0) 70%)}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--naranja) 0 22%,var(--celeste) 22% 100%)}
@@ -74,7 +76,11 @@ button{font-family:inherit}
 .kpi.part[aria-pressed=true] .ic{color:var(--azul)}.kpi.part[aria-pressed=true] small{color:var(--navy-75)}
 .kpi-hint{margin-top:10px;font-size:.76rem;color:#BFD9EC}
 
-.layout{display:block;margin-top:18px}
+.sec{margin:22px 0}
+.det{display:block;font-size:.78rem;color:var(--navy-55)}
+
+/* Diseño principal */
+.layout{display:block}
 #drawer{background:var(--fondo)}
 .side-title{display:none}
 .panel{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px}
@@ -119,17 +125,22 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .btn.acc:hover{background:var(--naranja-75)}
 .btn.sm{min-height:42px;padding:0 14px;font-size:.84rem}
 .ms-foot .btn{flex:1;min-height:44px}
-.drawer-head,.drawer-foot,#scrim{display:none}
-.det{display:block;font-size:.78rem;color:var(--navy-55)}
 
-#resultados{scroll-margin-top:calc(var(--appbar) + 8px)}
-.qbar{position:sticky;top:var(--appbar);z-index:40;background:var(--fondo);padding:8px 14px 10px;margin:0 -14px 4px}
+.drawer-head,.drawer-foot,#scrim{display:none}
+
+/* Resultados */
+#resultados{scroll-margin-top:68px}
+.res-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.count{font-size:1.15rem;font-weight:800;color:var(--navy)}
+.count small{display:block;font-size:.74rem;font-weight:500;color:var(--navy-55)}
+.acts{display:flex;gap:8px}
+.acts .btn{flex:1}
+.qbar{position:sticky;top:var(--appbar);z-index:40;background:var(--fondo);padding:8px 0;margin:0 -14px 6px;padding-left:14px;padding-right:14px}
 .qbox{position:relative}
 .qbox .i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--azul);pointer-events:none}
 .qbox input{padding-left:40px;border-radius:14px;box-shadow:var(--sh);border-color:var(--azul-35)}
 .actives{display:flex;gap:8px;margin:2px 0 12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;align-items:center}
 .actives::-webkit-scrollbar{display:none}
-.actives:empty{display:none}
 .pill{flex:0 0 auto;display:inline-flex;gap:6px;align-items:center;background:var(--azul);color:#fff;border-radius:999px;padding:4px 5px 4px 12px;font-size:.8rem;max-width:80vw}
 .pill>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pill button{all:unset;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22)}
@@ -140,11 +151,10 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .cm{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:14px 14px 12px;border-left:6px solid var(--azul);display:flex;flex-direction:column;gap:10px}
 .cm.s-Proclama{border-left-color:var(--naranja)}.cm.s-Oferta{border-left-color:var(--gris)}
 .cm-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.code{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--navy)}
-.code .d{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--celeste-35);color:var(--azul);font-size:1.05rem}
+.cod{font-size:.72rem;font-weight:600;letter-spacing:.05em;color:var(--navy-55)}
 .src-b,.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;line-height:1.4}
 .t-Plan{background:var(--azul);color:#fff}.t-Proclama{background:var(--naranja);color:var(--navy)}.t-Oferta{background:var(--gris);color:var(--navy)}
-.cm-t{font-size:1.04rem;line-height:1.4;font-weight:700;color:var(--navy)}
+.cm-t{font-size:1.08rem;line-height:1.4;font-weight:700;color:var(--navy)}
 .cm-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--navy-75)}
 .meta{display:inline-flex;gap:5px;align-items:center}
 .meta .i{color:var(--azul)}
@@ -163,6 +173,7 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .cm-more[open] summary .i{transform:rotate(180deg)}
 .more-body{display:grid;gap:16px;padding:14px 4px 4px}
 .more-label{display:block;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--navy-55);margin:0 0 6px}
+.more-body b{display:block;margin-bottom:3px}
 .sem-list{display:flex;flex-wrap:wrap;gap:6px}
 .sem-list span{background:var(--celeste-35);color:var(--azul-dk);border-radius:8px;padding:4px 9px;font-size:.78rem}
 .empty{padding:36px 16px;text-align:center;color:var(--navy-75);background:#fff;border-radius:var(--r);box-shadow:var(--sh)}
@@ -170,6 +181,23 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .empty[hidden]{display:none}
 .tablewrap{display:none}
 
+.welcome{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:26px 18px;text-align:center;border-top:5px solid var(--naranja)}
+.welcome[hidden]{display:none}
+.w-ic{width:54px;height:54px;border-radius:16px;background:var(--celeste-35);color:var(--azul);display:inline-grid;place-items:center;font-size:1.6rem;margin-bottom:10px}
+.welcome h2{font-size:1.2rem;color:var(--navy)}
+.welcome p{font-size:.9rem;color:var(--navy-75);max-width:480px;margin:6px auto 4px}
+.w-grp{margin-top:16px}
+.w-btns{display:grid;gap:8px;max-width:520px;margin:0 auto}
+.w-b{justify-content:flex-start;text-align:left;width:100%}
+.w-b span{flex:1}
+.w-b b{background:var(--celeste-35);color:var(--azul);border-radius:999px;padding:1px 10px;font-size:.8rem}
+.w-all{all:unset;cursor:pointer;margin-top:18px;color:var(--azul);font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;padding:10px 12px;border-radius:10px}
+.w-all:hover{background:var(--celeste-20)}
+.is-welcome .acts{display:none}
+@media (min-width:760px){.welcome{padding:36px 24px}.w-btns{grid-template-columns:repeat(3,1fr)}.w-btns:has(#wOrg){grid-template-columns:minmax(0,320px);justify-content:center}}
+@media print{.welcome{display:none!important}}
+
+/* Barra inferior */
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--gris-20);box-shadow:0 -6px 20px rgba(0,82,140,.12);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:var(--sb)}
 #tabbar .tb{all:unset;box-sizing:border-box;cursor:pointer;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.68rem;font-weight:700;color:var(--navy-55);position:relative}
 #tabbar .tb .i{font-size:1.35rem}
@@ -189,7 +217,9 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 #up{display:none}
 #toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--sb) + 14px);transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:.86rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.printhead,.printfilters{display:none}
 
+/* Móvil: panel de filtros a pantalla completa */
 @media (max-width:759px){
  #drawer{position:fixed;inset:0;z-index:150;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .28s ease,visibility .28s;padding:0 14px calc(92px + var(--sb))}
  #drawer.open{transform:none;visibility:visible}
@@ -199,7 +229,11 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  .drawer-foot{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;padding:10px 14px calc(10px + var(--sb));box-shadow:0 -6px 18px rgba(0,82,140,.18)}
  .drawer-foot .btn{flex:1}.drawer-foot .btn.sec{flex:0 0 34%}
 }
-@media (min-width:560px){#cards{grid-template-columns:1fr 1fr}}
+@media (min-width:560px){
+ .kpis{grid-template-columns:repeat(3,1fr)}
+ #cards{grid-template-columns:1fr 1fr}
+}
+/* Tableta: panel lateral deslizable */
 @media (min-width:760px) and (max-width:1099px){
  :root{--appbar:64px}
  .logo{height:42px}
@@ -221,7 +255,7 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  .kpi.part{min-height:100px}
  .hero .wrap{padding-top:28px;padding-bottom:32px}
  .slogan-pill img{height:46px}
- .qbar{margin:0 -20px 4px;padding-left:20px;padding-right:20px}
+ .qbar{margin:0 -20px 6px;padding-left:20px;padding-right:20px}
 }
 @media (min-width:900px){
  #cards{display:none}
@@ -231,11 +265,11 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  td{padding:14px 12px;border-top:1px solid var(--gris-20);vertical-align:top;font-size:.9rem}
  tbody tr:nth-child(even){background:var(--celeste-20)}
  tbody tr:hover{background:var(--celeste-35)}
- td.cod{white-space:nowrap}
  td .tl{max-width:210px}.td-rng{font-size:.78rem;color:var(--azul);font-weight:700;margin-top:4px}
  td .cmp-dim{display:block;margin-top:4px;font-size:.76rem;color:var(--navy-55)}
  .qbar{display:none}
 }
+/* Escritorio: filtros fijos a la izquierda */
 @media (min-width:1100px){
  :root{--appbar:68px;--tab:0px}
  body{padding-bottom:0}
@@ -250,26 +284,30 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  #up{display:grid;position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;background:var(--naranja);color:var(--navy);border:0;place-items:center;font-size:1.3rem;cursor:pointer;box-shadow:var(--sh);z-index:60;opacity:0;visibility:hidden;transition:.2s}
  #up.show{opacity:1;visibility:visible}
  #toast{bottom:24px}
+ #resultados{scroll-margin-top:calc(var(--appbar) + 10px)}
 }
 @media (max-width:360px){.kpi.part b{font-size:1.25rem}.kpi.part span.n{font-size:.66rem}.logo{height:32px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-.printhead,.printfilters{display:none}
 
+/* Impresión */
 @page{size:A4 landscape;margin:12mm}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{background:#fff;padding:0}
- .appbar{position:static;box-shadow:none}.app-right,.banner,.kpis,.kpi-hint,.hero .lead,#tabbar,#drawer,#scrim,.qbar,.actives,#cards,#up,#toast,.slogan-pill{display:none!important}
- .hero{background:#fff;color:var(--azul)}.hero:before,.hero:after{display:none}.hero h1{font-size:16pt;color:var(--azul)}.eyebrow{color:var(--navy-75)}
+ body{background:#fff;font-size:10pt;padding:0}
+ .appbar{position:static;box-shadow:none;border:0}.app-right,.banner,.kpis,.kpi-hint,.hero .lead,#tabbar,#drawer,#scrim,.qbar,.actives,.acts,#cards,#up,#toast,.skip,.slogan-pill,.res-head .count small{display:none!important}
+ .hero{background:#fff;color:var(--azul)}.hero:before,.hero:after{display:none}
+ .hero .wrap{padding:6px 14px}.hero h1{font-size:16pt;color:var(--azul)}.eyebrow{color:var(--navy-75)}
  .layout{display:block}
  .printhead{display:block;font-size:8pt;color:var(--navy-75);margin:4px 0}
- .printfilters{display:block;border-left:5px solid var(--naranja);padding:6px 10px;margin:6px 0;font-size:9pt}
- .tablewrap{display:block!important;box-shadow:none;overflow:visible}
+ .printfilters{display:block;border:1px solid var(--gris);border-left:5px solid var(--naranja);padding:6px 10px;margin:6px 0;font-size:9pt}
+ .tablewrap{display:block!important;box-shadow:none;border:1px solid var(--gris-35);overflow:visible}
  table{display:table!important;width:100%;border-collapse:collapse}thead{display:table-header-group}
  thead th{background:var(--azul)!important;color:#fff!important;font-size:7.5pt;padding:6px;text-align:left}
  td{font-size:8.5pt;padding:6px;border-top:1px solid var(--gris-20);vertical-align:top}
- tr{break-inside:avoid}
- footer{margin-top:10px}footer:before{display:none}
+ tr{break-inside:avoid;page-break-inside:avoid}
+ .tag{font-size:7pt;padding:1px 6px}
+ .sec{margin:6px 0}
+ footer{margin-top:10px;border-top:2px solid var(--azul)}footer:before{display:none}
  .foot{flex-direction:row;justify-content:space-between;padding:6px 14px}.foot .logos img{height:26px!important}.foot-txt{font-size:7.5pt;max-width:none}
 }
 </style>
@@ -277,6 +315,8 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
@@ -296,6 +336,7 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+<symbol id="i-bar" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </defs></svg>
 <a class="skip sr" href="#resultados">Saltar a los compromisos</a>
@@ -318,6 +359,8 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
   <p class="kpi-hint">Toque una fuente para filtrar los compromisos.</p>
 </div></section>
 
+
+
 <main class="wrap layout" id="matriz">
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Filtros">
@@ -338,14 +381,21 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 
 <section id="results" aria-label="Compromisos">
   <div id="resultados"></div>
-  <span class="sr" id="count" aria-live="polite"></span>
+  <div class="res-head">
+    <div class="count" id="countBox"><span id="count" aria-live="polite"></span><small id="countSub">Ordenados según la matriz</small></div>
+    <div class="acts">
+      <button class="btn sec sm" id="btnCsv" type="button"><svg class="i"><use href="#i-down"/></svg>CSV</button>
+      <button class="btn sm" id="btnPrint" type="button"><svg class="i"><use href="#i-print"/></svg>Imprimir / PDF</button>
+    </div>
+  </div>
   <div class="qbar"><div class="qbox"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q2" placeholder="Buscar compromiso, código u órgano…" autocomplete="off" enterkeyhint="search" aria-label="Buscar compromisos"></div></div>
   <div class="actives" id="actives" aria-live="polite"></div>
   <div class="printhead" id="printHead"></div>
   <div class="printfilters" id="printFilters"></div>
+  <div id="welcome" class="welcome" hidden></div>
   <div id="cards"></div>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Código</th><th>Compromiso</th><th>Fuente</th><th>Responsables</th><th>Prioridad de intervención</th></tr></thead>
+  <div class="tablewrap" id="tablewrap"><table>
+    <thead><tr><th>Compromiso</th><th>Fuente</th><th>Responsables</th><th>Prioridad de intervención</th></tr></thead>
     <tbody id="tbody"></tbody></table></div>
   <div class="empty" id="empty" hidden></div>
 </section>
@@ -384,7 +434,7 @@ const DIM_ICON = {"Social":"users","Económica":"trend","Ambiental":"leaf","Inst
 const PREFIX_ICON = {PC:"sign",P:"mega"};
 const SRC = {Plan:["Plan de Gobierno","doc","Compromisos de las fichas del plan"],Proclama:["Proclama Ciudadana","sign","Compromisos de la Proclama 2026"],Oferta:["Ofertas de campaña","mega","Declaraciones y actas reportadas"]};
 let DATA = [], lastOK = 0, loading = false;
-const state = {fuentes:new Set(), orgs:new Set(), ext:"", dim:"", sem:"", q:""};
+const state = {fuentes:new Set(), orgs:new Set(), ext:"", dim:"", sem:"", q:"", all:false};
 const $ = id => document.getElementById(id);
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -397,6 +447,7 @@ const hhmm = () => new Date().toLocaleTimeString("es-PE",{hour:"2-digit",minute:
 const cnt=arr=>{const m={};arr.forEach(x=>{m[x]=(m[x]||0)+1;});return m;};
 const reduceMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+/* ---------- Lectura de datos ---------- */
 function parseCSV(t){
   t=t.replace(/^\uFEFF/,"");
   const rows=[];let r=[],f="",q=false;
@@ -439,6 +490,7 @@ function prep(rows){
   buildControls(); render();
 }
 
+/* ---------- Controles ---------- */
 function fillSelect(el,label,values){
   const cur=el.value; el.innerHTML=""; el.add(new Option(label,""));
   values.forEach(v=>el.add(new Option(v[0],v[1])));
@@ -466,8 +518,10 @@ function filtered(skip){
   return DATA.filter(d=>(skip==="fuentes"||!state.fuentes.size||state.fuentes.has(d._f))&&(!state.orgs.size||d._org.some(x=>state.orgs.has(x)))&&(!state.ext||d._ext.includes(state.ext))&&(!state.dim||d._dim===state.dim)&&(!state.sem||d._sems.has(state.sem))&&(!q||d._txt.includes(q)));
 }
 function toggleFuente(k){state.fuentes.has(k)?state.fuentes.delete(k):state.fuentes.add(k);userChanged();}
+function toggleOrg(k){state.orgs.has(k)?state.orgs.delete(k):state.orgs.add(k);syncOrgUI();userChanged();}
 function setQ(v,from){state.q=v;if(from!=="q")$("q").value=v;if(from!=="q2")$("q2").value=v;render();}
 
+/* Selector múltiple de órganos */
 let msChanged=false;
 function buildOrgList(o){
   const names=Object.keys(o).sort((a,b)=>a.localeCompare(b,"es"));
@@ -486,6 +540,7 @@ function closeMs(){
   if(msChanged){msChanged=false;userChanged();}
 }
 
+/* ---------- Presentación ---------- */
 function activeList(){
   const a=[];
   state.fuentes.forEach(k=>a.push(["f:"+k,SRC[k][0]]));
@@ -503,22 +558,27 @@ function timeline(d){
   const rng=on.length?(on.length===1?on[0]:`${on[0]} → ${on[on.length-1]}`):"Sin semestres consignados";
   return {grid:SEMS.map(s=>`<span class="${d._sems.has(s)?"on":""}" title="${s}"></span>`).join(""),rng,n:on.length};
 }
-const chips=(arr,cls)=>arr.map(x=>`<span class="tag ${cls}">${esc(x)}</span>`).join("");
-const YEARS='<div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div>';
+function chips(arr,cls,max){
+  if(!arr.length)return "";
+  const shown=max?arr.slice(0,max):arr, rest=arr.length-shown.length;
+  return shown.map(x=>`<span class="tag ${cls}">${esc(x)}</span>`).join("")+(rest>0?`<span class="tag ${cls}">+${rest} más</span>`:"");
+}
 function cardHtml(d){
   const t=timeline(d);
   const dimShow=!isNA(d._dim)&&d._dim!=="Sin clasificar";
   const extHtml=d._ext.length?chips(d._ext,"ext"):'<span class="det">No se identifican actores externos</span>';
+  const orgHtml=d._org.length?chips(d._org,"org"):'<span class="det">No especificado</span>';
   const semHtml=split(d.prioridad_semestres).map(x=>`<span>${esc(x)}</span>`).join("")||'<span class="det">Sin semestres consignados</span>';
   return `<article class="cm s-${d._f}">
-  <div class="cm-top"><span class="code"><span class="d">${ic(iconFor(d))}</span>${esc(d.codigo)}</span><span class="src-b t-${d._f}">${SRC[d._f][0]}</span></div>
+  <div class="cm-top"><span class="src-b t-${d._f}">${SRC[d._f][0]}</span><span class="cod">${esc(d.codigo)}</span></div>
   <h3 class="cm-t">${esc(d.compromiso)}</h3>
   <div class="cm-meta">${dimShow?`<span class="meta">${ic("grid")}${esc(d._dim)}</span>`:""}${d.detalle_fuente?`<span class="meta">${ic("doc")}${esc(d.detalle_fuente)}</span>`:""}</div>
-  <div><span class="lbl">Responsables</span>${d._org.length?chips(d._org,"org"):'<span class="det">Órgano no especificado</span>'}</div>
+  <div><span class="lbl">Responsables</span>${d._org.length?chips(d._org,"org",2):'<span class="det">Órgano no especificado</span>'}</div>
   <details class="cm-more"><summary><span>Ver ficha completa</span>${ic("chev")}</summary>
    <div class="more-body">
+    <div><span class="more-label">Órganos municipales</span>${orgHtml}</div>
     <div><span class="more-label">Actores externos</span>${extHtml}</div>
-    <div><span class="more-label">Intervención por semestres</span><div class="tl" aria-hidden="true">${t.grid}</div>${YEARS}<div class="rng">${esc(t.rng)}${t.n>1?` · ${t.n} semestres`:""}</div><div class="sem-list" style="margin-top:8px">${semHtml}</div></div>
+    <div><span class="more-label">Intervención por semestres</span><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div><div class="rng">${esc(t.rng)}${t.n>1?` · ${t.n} semestres`:""}</div><div class="sem-list" style="margin-top:8px">${semHtml}</div></div>
    </div></details>
 </article>`;
 }
@@ -526,29 +586,45 @@ function rowHtml(d){
   const t=timeline(d);
   const dimShow=!isNA(d._dim)&&d._dim!=="Sin clasificar";
   return `<tr>
-  <td class="cod"><span class="code"><span class="d">${ic(iconFor(d))}</span>${esc(d.codigo)}</span></td>
-  <td>${esc(d.compromiso)}${dimShow?`<span class="cmp-dim">Dimensión: ${esc(d._dim)}</span>`:""}</td>
+  <td class="cmp">${esc(d.compromiso)}<span class="cmp-dim"><span class="cod">${esc(d.codigo)}</span>${dimShow?` · ${esc(d._dim)}`:""}</span></td>
   <td><span class="src-b t-${d._f}">${SRC[d._f][0]}</span>${d.detalle_fuente?`<span class="det">${esc(d.detalle_fuente)}</span>`:""}</td>
   <td>${d._org.length?`<span class="lbl">Órganos municipales</span>`+chips(d._org,"org"):""}${d._ext.length?`<span class="lbl">Actores externos</span>`+chips(d._ext,"ext"):""}</td>
-  <td><div class="tl" aria-hidden="true">${t.grid}</div>${YEARS}<div class="td-rng">${esc(t.rng)}</div>${split(d.prioridad_semestres).map(s=>`<span class="det">${esc(s)}</span>`).join("")}</td>
+  <td><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div><div class="td-rng">${esc(t.rng)}</div>${split(d.prioridad_semestres).map(s=>`<span class="det">${esc(s)}</span>`).join("")}</td>
   </tr>`;
+}
+function welcomeHtml(){
+  const c=cnt(DATA.map(d=>d._f));
+  return `<span class="w-ic">${ic("filter")}</span><h2>¿Qué compromisos desea revisar?</h2><p>Elija una fuente, un órgano o escriba una palabra clave en el buscador. Los compromisos aparecerán aquí.</p>
+  <div class="w-grp"><span class="lbl">Por fuente</span><div class="w-btns">${Object.keys(SRC).map(k=>`<button type="button" class="btn sec w-b" data-wf="${k}">${ic(SRC[k][1])}<span>${SRC[k][0]}</span><b>${c[k]||0}</b></button>`).join("")}</div></div>
+  <div class="w-grp"><span class="lbl">Por órgano o unidad</span><div class="w-btns"><button type="button" class="btn w-b" id="wOrg">${ic("bld")}<span>Elegir órgano o unidad</span></button></div></div>
+  <button type="button" class="w-all" id="wAll">Ver los ${DATA.length} compromisos</button>`;
 }
 function render(){
   const L=filtered();
-  $("cards").innerHTML=L.map(cardHtml).join("");
-  $("tbody").innerHTML=L.map(rowHtml).join("");
-  $("empty").hidden=L.length>0;
-  if(!L.length)$("empty").innerHTML=DATA.length?`${ic("search")}<p><b>No hay compromisos con esos filtros.</b></p><p class="det">Quite algún filtro para ampliar la búsqueda.</p>`:`${ic("search")}<p>Sin datos para mostrar.</p>`;
-  $("count").textContent=`${L.length} de ${DATA.length} compromisos`;
+  if(A0())state.all=false;
+  const welcome=!A0()&&!state.all;
+  document.body.classList.toggle("is-welcome",welcome);
+  $("welcome").hidden=!welcome;
+  if(welcome){$("welcome").innerHTML=DATA.length?welcomeHtml():`<span class="w-ic">${ic("search")}</span><h2>Sin datos para mostrar</h2><p>Compruebe la conexión y actualice.</p>`;
+    $("cards").innerHTML="";$("tbody").innerHTML="";$("empty").hidden=true;}
+  else{
+    $("cards").innerHTML=L.map(cardHtml).join("");
+    $("tbody").innerHTML=L.map(rowHtml).join("");
+    $("empty").hidden=L.length>0;
+    if(!L.length)$("empty").innerHTML=`${ic("search")}<p><b>No hay compromisos con esos filtros.</b></p><p class="det">Quite algún filtro para ampliar la búsqueda.</p>`;
+  }
+  $("count").textContent=welcome?`${DATA.length} compromisos registrados`:`${L.length} de ${DATA.length} compromisos`;
+  $("countSub").textContent=welcome?"Elija un filtro para ver el detalle":"Ordenados según la matriz";
   $("drawerApply").textContent=`Ver ${L.length} compromiso${L.length===1?"":"s"}`;
   const base=filtered("fuentes"), cc=k=>base.filter(d=>d._f===k).length;
+  const TOT=welcome?DATA.length:L.length;
   const pct=n=>base.length?Math.round(n/base.length*100)+"%":"0%";
-  $("kpis").innerHTML=`<button type="button" class="kpi total" data-kf="__all" aria-label="Total de compromisos: ${L.length}. Mostrar todas las fuentes"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${L.length}</b><span class="k-sum">= Plan + Proclama + Campaña</span></div></button>`+
+  $("kpis").innerHTML=`<button type="button" class="kpi total" data-kf="__all" aria-label="Total de compromisos: ${TOT}. Ver todos"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${TOT}</b><span class="k-sum">= Plan + Proclama + Campaña</span></div></button>`+
     [["doc","Plan de Gobierno","Plan"],["sign","Proclama Ciudadana","Proclama"],["mega","Ofertas de campaña","Oferta"]].map(([i,a,k])=>`<button type="button" class="kpi part" data-kf="${k}" aria-pressed="${state.fuentes.has(k)}" aria-label="${a}: ${cc(k)} compromisos. Filtrar"><span class="ic">${ic(i)}</span><b>${cc(k)}</b><span class="n">${a}</span><small>${pct(cc(k))} del total</small></button>`).join("");
   document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",state.fuentes.has(b.dataset.f)));
   const A=activeList();
   const bd=$("badge"); bd.textContent=A.length; bd.hidden=!A.length;
-  $("actives").innerHTML=A.length?A.map(([k,t])=>`<span class="pill"><span>${esc(t)}</span><button type="button" data-k="${esc(k)}" aria-label="Quitar filtro ${esc(t)}">${ic("x")}</button></span>`).join("")+`<button class="btn sec sm" id="btnClear" type="button">Limpiar todo</button>`:"";
+  $("actives").innerHTML=(state.all&&!A.length)?`<span class="pill"><span>Todos los compromisos</span><button type="button" data-k="all" aria-label="Quitar: todos los compromisos">${ic("x")}</button></span>`:A.length?A.map(([k,t])=>`<span class="pill"><span>${esc(t)}</span><button type="button" data-k="${esc(k)}" aria-label="Quitar filtro ${esc(t)}">${ic("x")}</button></span>`).join("")+`<button class="btn sec sm" id="btnClear" type="button">Limpiar todo</button>`:"";
   document.querySelectorAll(".pill button").forEach(b=>b.onclick=()=>{removeFilter(b.dataset.k);});
   const bc=$("btnClear"); if(bc)bc.onclick=clearAll;
   const now=new Date().toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"});
@@ -557,7 +633,8 @@ function render(){
   syncURL();
 }
 function removeFilter(k){
-  if(k.startsWith("f:"))state.fuentes.delete(k.slice(2));
+  if(k==="all")state.all=false;
+  else if(k.startsWith("f:"))state.fuentes.delete(k.slice(2));
   else if(k.startsWith("o:")){state.orgs.delete(k.slice(2));syncOrgUI();}
   else if(k==="ext"){state.ext="";$("selExt").value="";}
   else if(k==="dim"){state.dim="";$("selDim").value="";}
@@ -566,11 +643,12 @@ function removeFilter(k){
   render();
 }
 function clearAll(){
-  state.fuentes.clear();state.orgs.clear();state.ext=state.dim=state.sem=state.q="";
+  state.fuentes.clear();state.orgs.clear();state.ext=state.dim=state.sem=state.q="";state.all=false;
   $("q").value="";$("q2").value="";$("selExt").value=$("selDim").value=$("selSem").value="";syncOrgUI();
   render();
 }
 
+/* ---------- Navegación ---------- */
 function scrollToResults(){
   requestAnimationFrame(()=>$("resultados").scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"}));
 }
@@ -597,10 +675,12 @@ function goTab(t){
 }
 function initSpy(){
   if(!("IntersectionObserver" in window))return;
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("#tabbar .tb[data-t]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.t===e.target.id)));}});},{rootMargin:"-40% 0px -55% 0px"});
+  const map={resumen:"resumen",matriz:"matriz"};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("#tabbar .tb[data-t]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.t===map[e.target.id])));}});},{rootMargin:"-40% 0px -55% 0px"});
   ["resumen","matriz"].forEach(id=>io.observe($(id)));
 }
 
+/* ---------- Vista compartible (enlace con filtros) ---------- */
 function syncURL(){
   try{
     const p=new URLSearchParams();
@@ -608,13 +688,14 @@ function syncURL(){
     if(state.fuentes.size)p.set("f",[...state.fuentes].join(","));
     if(state.orgs.size)p.set("o",[...state.orgs].join("~"));
     if(state.ext)p.set("ext",state.ext); if(state.dim)p.set("dim",state.dim); if(state.sem)p.set("sem",state.sem); if(state.q)p.set("q",state.q);
+    if(state.all&&!p.has("f")&&!p.has("o")&&!p.has("ext")&&!p.has("dim")&&!p.has("sem")&&!p.has("q"))p.set("all","1");
     const s=p.toString(); history.replaceState(null,"",location.pathname+(s?"?"+s:""));
   }catch(e){}
 }
 function applyURL(){
   (qp.get("f")||"").split(",").forEach(k=>{if(SRC[k])state.fuentes.add(k);});
   (qp.get("o")||"").split("~").filter(Boolean).forEach(x=>state.orgs.add(x));
-  state.ext=qp.get("ext")||""; state.dim=qp.get("dim")||""; state.sem=SEMS.includes(qp.get("sem"))?qp.get("sem"):""; state.q=qp.get("q")||"";
+  state.ext=qp.get("ext")||""; state.dim=qp.get("dim")||""; state.sem=SEMS.includes(qp.get("sem"))?qp.get("sem"):""; state.q=qp.get("q")||""; state.all=qp.get("all")==="1";
   $("q").value=state.q;$("q2").value=state.q;
 }
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2400);}
@@ -626,6 +707,7 @@ async function share(){
   catch(e){toast("No se pudo copiar el enlace.");}
 }
 
+/* ---------- Estado de conexión y carga ---------- */
 function setStatus(cls,full,short){
   const s=$("status");s.className="status "+cls;
   s.querySelector(".s-full").textContent=full; s.querySelector(".s-short").textContent=short||full;
@@ -655,7 +737,7 @@ async function load(){
       lastOK=Date.now(); done=true;
       const warn=name.startsWith("copia");
       setStatus(warn?"warn":"ok",(warn?"Copia local · ":"Datos al día · ")+hhmm(),hhmm());
-      banner("warn",warn?"No se pudo leer la hoja en línea; se muestra la copia local (data.csv).":"");
+      banner(warn?"":"",warn?"No se pudo leer la hoja en línea; se muestra la copia local (data.csv).":"");
       break;
     }catch(e){}
   }
@@ -666,10 +748,23 @@ async function load(){
   }
   btn.disabled=false; btn.classList.remove("spin"); loading=false;
 }
+function downloadCSV(){
+  const L=filtered(), H=["codigo","compromiso","dimensiones","fuente","detalle_fuente","organos_municipales","actores_externos","prioridad_semestres"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const csv="\uFEFF"+[H.join(",")].concat(L.map(d=>H.map(h=>q(d[h])).join(","))).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="tablero_compromisos_filtrado.csv"; document.body.appendChild(a); a.click(); a.remove();
+}
 
+/* ---------- Eventos ---------- */
 $("kpis").onclick=e=>{
   const b=e.target.closest("[data-kf]"); if(!b)return;
-  if(b.dataset.kf==="__all"){state.fuentes.clear();userChanged();} else toggleFuente(b.dataset.kf);
+  if(b.dataset.kf==="__all"){state.fuentes.clear();state.all=true;userChanged();} else toggleFuente(b.dataset.kf);
+};
+$("welcome").onclick=e=>{
+  const f=e.target.closest("[data-wf]"); if(f){toggleFuente(f.dataset.wf);return;}
+  if(e.target.closest("#wAll")){state.all=true;userChanged();return;}
+  if(e.target.closest("#wOrg")){ if(isMobile()){openDrawer();setTimeout(openMs,320);} else {$("drawer").scrollTo?.({top:0});openMs();$("msBtn").focus({preventScroll:true});} }
 };
 $("msBtn").onclick=()=>{$("msPanel").hidden?openMs():closeMs();};
 $("msDone").onclick=closeMs;
@@ -688,6 +783,8 @@ $("selDim").onchange=e=>{state.dim=e.target.value;userChanged();};
 $("selSem").onchange=e=>{state.sem=e.target.value;userChanged();};
 $("btnReload").onclick=()=>load();
 $("btnShare").onclick=share;
+$("btnCsv").onclick=downloadCSV;
+$("btnPrint").onclick=()=>window.print();
 $("openFilters").onclick=openDrawer;
 $("scrim").onclick=()=>closeDrawer(false);
 $("drawerClose").onclick=()=>closeDrawer(false);
