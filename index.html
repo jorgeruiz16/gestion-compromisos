@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00528C">
-<title>Matriz de compromisos 2027–2030 | Municipalidad Provincial de Chachapoyas</title>
+<title>Tablero de Gestión de Compromisos | Gobierno Provincial 2027–2030 | Municipalidad Provincial de Chachapoyas</title>
 <link rel="icon" type="image/png" href="assets/logo-vertical.png">
 <style>
 :root{
@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-#estadisticas,#resumen{scroll-margin-top:calc(var(--appbar) + 6px)}
+#resumen{scroll-margin-top:calc(var(--appbar) + 6px)}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;background:var(--fondo);color:var(--navy);line-height:1.5;-webkit-text-size-adjust:100%;padding-bottom:calc(var(--tab) + var(--sb))}
 h1,h2,h3,p{margin:0}
 .i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
@@ -76,39 +76,7 @@ button{font-family:inherit}
 .kpi.part[aria-pressed=true] .ic{color:var(--azul)}.kpi.part[aria-pressed=true] small{color:var(--navy-75)}
 .kpi-hint{margin-top:10px;font-size:.76rem;color:#BFD9EC}
 
-/* Estadísticas */
 .sec{margin:22px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.sec-head .eb{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--azul)}
-.sec-head h2{font-size:1.3rem;letter-spacing:-.01em}
-.sec-head p{font-size:.85rem;color:var(--navy-75)}
-.stats-note{font-size:.76rem;background:var(--celeste-35);color:var(--azul);padding:4px 10px;border-radius:999px;font-weight:700}
-.stats-grid{display:grid;gap:12px}
-.stat-card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px}
-.stat-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
-.stat-ic{width:38px;height:38px;border-radius:11px;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:1.1rem;flex:none}
-.stat-head h3{font-size:1rem}
-.stat-head p{font-size:.78rem;color:var(--navy-75)}
-.chart-bars{display:flex;flex-direction:column;gap:6px}
-.chart-row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 28px;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;font-size:.82rem;width:100%}
-div.chart-row{padding:6px 8px}
-.chart-row.click{cursor:pointer;min-height:44px}
-.chart-row.click:hover{background:var(--celeste-20)}
-.chart-row[aria-pressed=true]{background:var(--naranja-20);outline:2px solid var(--naranja)}
-.chart-label{line-height:1.25;color:var(--navy);overflow-wrap:anywhere}
-.chart-track{height:10px;background:var(--azul-20);border-radius:999px;overflow:hidden}
-.chart-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--azul),var(--azul-75))}
-.chart-row[aria-pressed=true] .chart-fill{background:var(--naranja)}
-.chart-value{text-align:right;font-weight:800;color:var(--azul)}
-.chart-more{all:unset;cursor:pointer;margin-top:6px;text-align:center;min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--celeste-35);color:var(--azul);font-weight:700;font-size:.85rem}
-.chart-more:hover{background:var(--celeste-55)}
-.semester-chart{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:170px}
-.sem-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
-.sem-num{font-size:.8rem;color:var(--azul)}
-.sem-bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;background:var(--celeste-20);border-radius:8px;overflow:hidden}
-.sem-bar{display:block;width:100%;background:linear-gradient(180deg,var(--azul-75),var(--azul));border-radius:8px 8px 0 0}
-.sem-label{font-size:.62rem;color:var(--navy-75);text-align:center;line-height:1.1}
-.chart-foot{margin-top:10px;font-size:.74rem;color:var(--navy-55)}
 .det{display:block;font-size:.78rem;color:var(--navy-55)}
 
 /* Diseño principal */
@@ -215,7 +183,7 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .tablewrap{display:none}
 
 /* Barra inferior */
-#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--gris-20);box-shadow:0 -6px 20px rgba(0,82,140,.12);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:var(--sb)}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--gris-20);box-shadow:0 -6px 20px rgba(0,82,140,.12);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:var(--sb)}
 #tabbar .tb{all:unset;box-sizing:border-box;cursor:pointer;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.68rem;font-weight:700;color:var(--navy-55);position:relative}
 #tabbar .tb .i{font-size:1.35rem}
 #tabbar .tb[aria-current=true]{color:var(--azul)}
@@ -272,9 +240,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  .kpi.part{min-height:100px}
  .hero .wrap{padding-top:28px;padding-bottom:32px}
  .slogan-pill img{height:46px}
- .stats-grid{grid-template-columns:1fr 1fr}
- .stat-wide{grid-column:1/-1}
- .semester-chart{height:200px}
  .qbar{margin:0 -20px 6px;padding-left:20px;padding-right:20px}
 }
 @media (min-width:900px){
@@ -302,7 +267,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  .side-title b{font-size:1.05rem}
  .side-title button{all:unset;cursor:pointer;color:var(--azul);font-weight:700;font-size:.84rem;padding:6px 8px;border-radius:8px}
  .side-title button:hover{background:var(--celeste-35)}
- .stats-grid{grid-template-columns:1.1fr 1fr}
  #up{display:grid;position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;background:var(--naranja);color:var(--navy);border:0;place-items:center;font-size:1.3rem;cursor:pointer;box-shadow:var(--sh);z-index:60;opacity:0;visibility:hidden;transition:.2s}
  #up.show{opacity:1;visibility:visible}
  #toast{bottom:24px}
@@ -316,7 +280,7 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff;font-size:10pt;padding:0}
- .appbar{position:static;box-shadow:none;border:0}.app-right,.banner,.kpis,.kpi-hint,.hero .lead,#estadisticas,#tabbar,#drawer,#scrim,.qbar,.actives,.acts,#cards,#up,#toast,.skip,.slogan-pill,.res-head .count small{display:none!important}
+ .appbar{position:static;box-shadow:none;border:0}.app-right,.banner,.kpis,.kpi-hint,.hero .lead,#tabbar,#drawer,#scrim,.qbar,.actives,.acts,#cards,#up,#toast,.skip,.slogan-pill,.res-head .count small{display:none!important}
  .hero{background:#fff;color:var(--azul)}.hero:before,.hero:after{display:none}
  .hero .wrap{padding:6px 14px}.hero h1{font-size:16pt;color:var(--azul)}.eyebrow{color:var(--navy-75)}
  .layout{display:block}
@@ -374,34 +338,14 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 <div class="banner" id="banner" role="alert" hidden><div class="wrap" id="bannerTxt"></div></div>
 
 <section class="hero" id="resumen"><div class="wrap">
-  <div class="hero-top"><span class="eyebrow">Gestión municipal 2027 – 2030</span><span class="slogan-pill"><img src="assets/eslogan.png" alt="Juntos haciendo historia"></span></div>
-  <h1>Matriz de compromisos de gobierno</h1>
+  <div class="hero-top"><span class="eyebrow">Gobierno Provincial 2027–2030</span><span class="slogan-pill"><img src="assets/eslogan.png" alt="Juntos haciendo historia"></span></div>
+  <h1>Tablero de Gestión de Compromisos</h1>
   <p class="lead">Seguimiento del Plan de Gobierno, la Proclama Ciudadana y las ofertas de campaña, con responsables y prioridad por semestres.</p>
   <div class="kpis" id="kpis"></div>
   <p class="kpi-hint">Toque una fuente para filtrar los compromisos.</p>
 </div></section>
 
-<section class="sec wrap" id="estadisticas" aria-labelledby="statsTitle">
-  <div class="sec-head">
-    <div><span class="eb">Lectura rápida</span><h2 id="statsTitle">Panorama de compromisos</h2><p>Distribución de los compromisos registrados en la matriz.</p></div>
-    <span class="stats-note" id="statsNote">Estadísticas generales</span>
-  </div>
-  <div class="stats-grid">
-    <article class="stat-card">
-      <div class="stat-head"><span class="stat-ic"><svg class="i"><use href="#i-bld"/></svg></span><div><h3>Por órgano o unidad orgánica</h3><p>Compromisos en los que interviene · toque para filtrar</p></div></div>
-      <div id="chartOrgs" class="chart-bars" role="group" aria-label="Compromisos por órgano o unidad orgánica; seleccione para filtrar"></div>
-    </article>
-    <article class="stat-card">
-      <div class="stat-head"><span class="stat-ic"><svg class="i"><use href="#i-grid"/></svg></span><div><h3>Por dimensiones</h3><p>Ámbitos de intervención</p></div></div>
-      <div id="chartDimensions" class="chart-bars" role="img" aria-label="Distribución de compromisos por dimensiones"></div>
-    </article>
-    <article class="stat-card stat-wide">
-      <div class="stat-head"><span class="stat-ic"><svg class="i"><use href="#i-cal"/></svg></span><div><h3>Prioridad semestral</h3><p>Número de compromisos que consideran cada semestre</p></div></div>
-      <div id="chartSemesters" class="semester-chart" role="img" aria-label="Compromisos por semestre"></div>
-      <div class="chart-foot">La distribución refleja la prioridad consignada; no representa avance ni cumplimiento.</div>
-    </article>
-  </div>
-</section>
+
 
 <main class="wrap layout" id="matriz">
 <div id="scrim"></div>
@@ -444,7 +388,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 
 <nav id="tabbar" aria-label="Secciones">
   <button class="tb" type="button" data-t="resumen"><svg class="i"><use href="#i-home"/></svg>Inicio</button>
-  <button class="tb" type="button" data-t="estadisticas"><svg class="i"><use href="#i-bar"/></svg>Estadísticas</button>
   <button class="tb" type="button" data-t="matriz"><svg class="i"><use href="#i-list"/></svg>Compromisos</button>
   <button class="tb" type="button" id="openFilters"><svg class="i"><use href="#i-filter"/></svg>Filtros<span class="bdg" id="badge" hidden>0</span></button>
 </nav>
@@ -610,19 +553,17 @@ function cardHtml(d){
   const dimShow=!isNA(d._dim)&&d._dim!=="Sin clasificar";
   const extHtml=d._ext.length?chips(d._ext,"ext"):'<span class="det">No se identifican actores externos</span>';
   const orgHtml=d._org.length?chips(d._org,"org"):'<span class="det">No especificado</span>';
-  const semHtml=split(d.prioridad_semestres).map(s=>`<span>${esc(s)}</span>`).join("")||'<span class="det">Sin semestres consignados</span>';
+  const semHtml=split(d.prioridad_semestres).map(x=>`<span>${esc(x)}</span>`).join("")||'<span class="det">Sin semestres consignados</span>';
   return `<article class="cm s-${d._f}">
   <div class="cm-top"><span class="code"><span class="d">${ic(iconFor(d))}</span>${esc(d.codigo)}</span><span class="src-b t-${d._f}">${SRC[d._f][0]}</span></div>
   <h3 class="cm-t">${esc(d.compromiso)}</h3>
   <div class="cm-meta">${dimShow?`<span class="meta">${ic("grid")}${esc(d._dim)}</span>`:""}${d.detalle_fuente?`<span class="meta">${ic("doc")}${esc(d.detalle_fuente)}</span>`:""}</div>
   <div><span class="lbl">Responsables</span>${d._org.length?chips(d._org,"org",2):'<span class="det">Órgano no especificado</span>'}</div>
-  <div><span class="lbl">Intervención por semestres</span><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div><div class="rng">${esc(t.rng)}${t.n>1?` · ${t.n} semestres`:""}</div></div>
   <details class="cm-more"><summary><span>Ver ficha completa</span>${ic("chev")}</summary>
    <div class="more-body">
-    <div><span class="more-label">Fuente y sustento</span><b>${SRC[d._f][0]}</b>${d.detalle_fuente?`<div>${esc(d.detalle_fuente)}</div>`:'<div class="det">Sin detalle adicional de fuente</div>'}</div>
     <div><span class="more-label">Órganos municipales</span>${orgHtml}</div>
     <div><span class="more-label">Actores externos</span>${extHtml}</div>
-    <div><span class="more-label">Semestres de intervención</span><div class="sem-list">${semHtml}</div></div>
+    <div><span class="more-label">Intervención por semestres</span><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div><div class="rng">${esc(t.rng)}${t.n>1?` · ${t.n} semestres`:""}</div><div class="sem-list" style="margin-top:8px">${semHtml}</div></div>
    </div></details>
 </article>`;
 }
@@ -650,41 +591,15 @@ function render(){
   $("kpis").innerHTML=`<button type="button" class="kpi total" data-kf="__all" aria-label="Total de compromisos: ${L.length}. Mostrar todas las fuentes"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${L.length}</b><span class="k-sum">= Plan + Proclama + Campaña</span></div></button>`+
     [["doc","Plan de Gobierno","Plan"],["sign","Proclama Ciudadana","Proclama"],["mega","Ofertas de campaña","Oferta"]].map(([i,a,k])=>`<button type="button" class="kpi part" data-kf="${k}" aria-pressed="${state.fuentes.has(k)}" aria-label="${a}: ${cc(k)} compromisos. Filtrar"><span class="ic">${ic(i)}</span><b>${cc(k)}</b><span class="n">${a}</span><small>${pct(cc(k))} del total</small></button>`).join("");
   document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",state.fuentes.has(b.dataset.f)));
-  renderCharts(DATA);
   const A=activeList();
   const bd=$("badge"); bd.textContent=A.length; bd.hidden=!A.length;
   $("actives").innerHTML=A.length?A.map(([k,t])=>`<span class="pill"><span>${esc(t)}</span><button type="button" data-k="${esc(k)}" aria-label="Quitar filtro ${esc(t)}">${ic("x")}</button></span>`).join("")+`<button class="btn sec sm" id="btnClear" type="button">Limpiar todo</button>`:"";
   document.querySelectorAll(".pill button").forEach(b=>b.onclick=()=>{removeFilter(b.dataset.k);});
   const bc=$("btnClear"); if(bc)bc.onclick=clearAll;
   const now=new Date().toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"});
-  $("printHead").textContent=`Municipalidad Provincial de Chachapoyas · Matriz de compromisos 2027–2030 · Impreso el ${now}`;
+  $("printHead").textContent=`Municipalidad Provincial de Chachapoyas · Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · Impreso el ${now}`;
   $("printFilters").innerHTML=`<b>Filtros aplicados:</b> ${A.length?A.map(x=>esc(x[1])).join(" · "):"ninguno (todos los compromisos)"} — <b>${L.length}</b> de ${DATA.length} compromisos.`;
   syncURL();
-}
-function renderCharts(rows){
-  const drawBars=(id,entries)=>{
-    const root=$(id); if(!root)return;
-    if(!entries.length){root.innerHTML='<span class="det">Sin datos disponibles</span>';return;}
-    const max=Math.max(1,...entries.map(x=>x[1]));
-    root.innerHTML=entries.map(([label,value])=>`<div class="chart-row"><span class="chart-label">${esc(label)}</span><span class="chart-track"><span class="chart-fill" style="display:block;width:${Math.max(2,value/max*100)}%"></span></span><b class="chart-value">${value}</b></div>`).join("");
-  };
-  renderOrgChart(rows);
-  const dim=cnt(rows.map(d=>d._dim));
-  drawBars("chartDimensions",Object.entries(dim).sort((a,b)=>(dimRank(a[0])>=98||dimRank(b[0])>=98)?dimRank(a[0])-dimRank(b[0]):b[1]-a[1]||dimRank(a[0])-dimRank(b[0])));
-  const sem=SEMS.map(s=>[s,rows.filter(d=>d._sems.has(s)).length]);
-  const max=Math.max(1,...sem.map(x=>x[1]));
-  $("chartSemesters").innerHTML=sem.map(([label,value])=>`<div class="sem-col"><b class="sem-num">${value}</b><div class="sem-bar-wrap"><span class="sem-bar" style="height:${Math.max(2,value/max*100)}%"></span></div><span class="sem-label">${label.replace("-"," ")}</span></div>`).join("");
-  $("statsNote").textContent=rows.length?`${rows.length} registros analizados`:"Esperando datos";
-}
-let orgExpanded=false;
-function renderOrgChart(rows){
-  const root=$("chartOrgs"); if(!root)return;
-  const c=cnt(rows.flatMap(d=>d._org||[]));
-  const ent=Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"es"));
-  if(!ent.length){root.innerHTML='<span class="det">Sin datos disponibles</span>';return;}
-  const max=Math.max(1,ent[0][1]), TOP=6;
-  const shown=orgExpanded?ent:ent.filter(([k],i)=>i<TOP||state.orgs.has(k));
-  root.innerHTML=shown.map(([k,v])=>`<button type="button" class="chart-row click" data-org="${esc(k)}" aria-pressed="${state.orgs.has(k)}" title="${esc(k)}"><span class="chart-label">${esc(k)}</span><span class="chart-track"><span class="chart-fill" style="display:block;width:${Math.max(2,v/max*100)}%"></span></span><b class="chart-value">${v}</b></button>`).join("")+(ent.length>TOP?`<button type="button" class="chart-more" id="orgMore">${orgExpanded?"Ver menos":"Ver los "+ent.length+" órganos y unidades"}</button>`:"");
 }
 function removeFilter(k){
   if(k.startsWith("f:"))state.fuentes.delete(k.slice(2));
@@ -724,14 +639,13 @@ function closeDrawer(scroll){
 }
 function goTab(t){
   if(t==="resumen")scrollTo({top:0,behavior:reduceMotion()?"auto":"smooth"});
-  else if(t==="estadisticas")$("estadisticas").scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"});
   else scrollToResults();
 }
 function initSpy(){
   if(!("IntersectionObserver" in window))return;
-  const map={resumen:"resumen",estadisticas:"estadisticas",matriz:"matriz"};
+  const map={resumen:"resumen",matriz:"matriz"};
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("#tabbar .tb[data-t]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.t===map[e.target.id])));}});},{rootMargin:"-40% 0px -55% 0px"});
-  ["resumen","estadisticas","matriz"].forEach(id=>io.observe($(id)));
+  ["resumen","matriz"].forEach(id=>io.observe($(id)));
 }
 
 /* ---------- Vista compartible (enlace con filtros) ---------- */
@@ -754,7 +668,7 @@ function applyURL(){
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2400);}
 async function share(){
   syncURL();
-  const data={title:"Matriz de compromisos MPCH 2027–2030",text:`Matriz de compromisos MPCH 2027–2030 · ${filtered().length} compromisos en esta vista`,url:location.href};
+  const data={title:"Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030",text:`Tablero de Gestión de Compromisos MPCH · ${filtered().length} compromisos en esta vista`,url:location.href};
   try{ if(navigator.share){await navigator.share(data);return;} }catch(e){ if(e&&e.name==="AbortError")return; }
   try{await navigator.clipboard.writeText(location.href);toast("Enlace copiado. Incluye los filtros aplicados.");}
   catch(e){toast("No se pudo copiar el enlace.");}
@@ -806,14 +720,10 @@ function downloadCSV(){
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   const csv="\uFEFF"+[H.join(",")].concat(L.map(d=>H.map(h=>q(d[h])).join(","))).join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download="matriz_compromisos_filtrada.csv"; document.body.appendChild(a); a.click(); a.remove();
+  a.download="tablero_compromisos_filtrado.csv"; document.body.appendChild(a); a.click(); a.remove();
 }
 
 /* ---------- Eventos ---------- */
-$("chartOrgs").onclick=e=>{
-  if(e.target.closest("#orgMore")){orgExpanded=!orgExpanded;renderOrgChart(DATA);return;}
-  const b=e.target.closest("[data-org]"); if(b)toggleOrg(b.dataset.org);
-};
 $("kpis").onclick=e=>{
   const b=e.target.closest("[data-kf]"); if(!b)return;
   if(b.dataset.kf==="__all"){state.fuentes.clear();userChanged();} else toggleFuente(b.dataset.kf);

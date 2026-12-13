@@ -1,4 +1,4 @@
-# Matriz de compromisos MPCH 2027–2030 · versión 4.0
+# Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · versión 4.1
 
 Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se actualiza sola desde Google Sheets.
 
@@ -22,7 +22,7 @@ Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se 
 
 ## Novedades de la versión 4.0
 - Paleta institucional: azul #00528C y celeste #ADDAF6 como principales; navy #202B43, gris #8D9DA6 y naranja #F6A117 como complementarios.
-- Celular: barra inferior (Inicio, Estadísticas, Compromisos, Filtros), buscador fijo sobre la lista, tarjetas por compromiso, panel de filtros a pantalla completa.
+- Celular: barra inferior (Inicio, Compromisos, Filtros), buscador fijo sobre la lista, tarjetas por compromiso, panel de filtros a pantalla completa.
 - Tableta: panel de filtros lateral. Escritorio: filtros fijos a la izquierda y tabla.
 - «Compartir»: genera un enlace que conserva los filtros (ej.: los compromisos de un órgano) para enviarlo por WhatsApp.
 - Al aplicar un filtro, la página baja al inicio de la lista de compromisos.
@@ -30,3 +30,8 @@ Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se 
 
 ## Privacidad
 Cualquiera con el enlace de la página o de la hoja puede ver su contenido. Publique solo información que pueda difundirse.
+
+## Cambios de la versión 4.1
+- Nuevo nombre: Tablero de Gestión de Compromisos (subtítulo: Gobierno Provincial 2027–2030).
+- Se eliminó la sección de estadísticas («Panorama de compromisos») para simplificar la presentación.
+- En celular, la tarjeta muestra código, fuente, compromiso, dimensión, página y responsables; «Ver ficha completa» incluye órganos municipales, actores externos e intervención por semestres.
