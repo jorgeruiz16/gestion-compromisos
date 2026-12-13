@@ -59,10 +59,12 @@ button{font-family:inherit}
 .slogan-pill img{height:34px;width:auto;display:block}
 .hero h1{font-size:clamp(1.45rem,5.6vw,2.4rem);line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .hero .lead{margin-top:8px;font-size:.92rem;color:#DCEBF6;max-width:720px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.kpis{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.kparts{display:flex;flex-wrap:wrap;gap:8px}
+.kparts .kpi.part{flex:1 1 calc((100% - (var(--cm,3) - 1)*8px)/var(--cm,3) - .5px);min-width:0}
 .kpi{all:unset;box-sizing:border-box;cursor:pointer}
 .kpi:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
-.kpi.total{grid-column:1/-1;background:#fff;color:var(--navy);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:14px;border-left:6px solid var(--naranja);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.kpi.total{background:#fff;color:var(--navy);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:14px;border-left:6px solid var(--naranja);box-shadow:0 10px 26px rgba(0,0,0,.18)}
 .kpi.total .ic{width:46px;height:46px;border-radius:12px;background:var(--celeste-35);color:var(--azul);display:grid;place-items:center;font-size:1.4rem;flex:none}
 .kpi.total b{display:block;font-size:2.3rem;line-height:1;color:var(--azul);letter-spacing:-.03em}
 .kpi.total .k-eq{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--navy-75)}
@@ -95,7 +97,7 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .card p{font-size:.74rem;color:var(--navy-75);line-height:1.25}
 .card .n{margin-left:auto;font-size:1.3rem;font-weight:800;color:var(--azul)}
 .card[aria-pressed=true]{border-color:var(--azul);background:var(--celeste-35)}
-.c-Plan .ic{background:var(--azul);color:#fff}.c-Proclama .ic{background:var(--naranja);color:var(--navy)}.c-Oferta .ic{background:var(--gris);color:var(--navy)}
+.card .ic{background:var(--src-bg,var(--azul));color:var(--src-fg,#fff)}
 .fblock{margin-bottom:16px}
 .fblock>h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--azul);margin:0 0 8px;display:flex;gap:6px;align-items:center}
 
@@ -138,12 +140,11 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .actives .btn{flex:0 0 auto}
 
 #cards{display:grid;gap:12px}
-.cm{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:14px 14px 12px;border-left:6px solid var(--azul);display:flex;flex-direction:column;gap:10px}
-.cm.s-Proclama{border-left-color:var(--naranja)}.cm.s-Oferta{border-left-color:var(--gris)}
+.cm{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:14px 14px 12px;border-left:6px solid var(--src-bg,var(--azul));display:flex;flex-direction:column;gap:10px}
 .cm-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cod{font-size:.72rem;font-weight:600;letter-spacing:.05em;color:var(--navy-55)}
+.src-b{background:var(--src-bg,var(--gris));color:var(--src-fg,var(--navy))}
 .src-b,.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;line-height:1.4}
-.t-Plan{background:var(--azul);color:#fff}.t-Proclama{background:var(--naranja);color:var(--navy)}.t-Oferta{background:var(--gris);color:var(--navy)}
 .cm-t{font-size:1.08rem;line-height:1.4;font-weight:700;color:var(--navy)}
 .cm-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--navy-75)}
 .meta{display:inline-flex;gap:5px;align-items:center}
@@ -176,24 +177,16 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .welcome h2{font-size:1.2rem;color:var(--navy)}
 .welcome p{font-size:.9rem;color:var(--navy-75);max-width:480px;margin:6px auto 4px}
 .w-grp{margin-top:16px}
-.w-btns{display:grid;gap:8px;max-width:520px;margin:0 auto}
-.w-b{justify-content:flex-start;text-align:left;width:100%}
+.w-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:0 auto}
+.w-b{justify-content:flex-start;text-align:left;flex:1 1 230px;max-width:100%}
 .w-b span{flex:1}
 .w-b b{background:var(--celeste-35);color:var(--azul);border-radius:999px;padding:1px 10px;font-size:.8rem}
 .w-all{all:unset;cursor:pointer;margin-top:18px;color:var(--azul);font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;padding:10px 12px;border-radius:10px}
 .w-all:hover{background:var(--celeste-20)}
-@media (min-width:760px){.welcome{padding:36px 24px}.w-btns{grid-template-columns:repeat(3,1fr)}.w-btns:has(#wOrg){grid-template-columns:minmax(0,320px);justify-content:center}}
+@media (min-width:760px){.welcome{padding:36px 24px}.w-b{flex-basis:210px;max-width:240px}}
 @media print{.welcome{display:none!important}}
 
-.hsearch{position:relative;margin-top:12px;display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.18);padding:4px 4px 4px 14px;gap:8px}
-.hsearch>.i{color:var(--azul);font-size:1.2rem}
-.hsearch input{border:0;outline:0;box-shadow:none;min-height:46px;padding:0;background:transparent;flex:1;min-width:0;font-size:16px;color:var(--navy)}
-.hsearch input:focus{outline:0;border:0}
-.hsearch:focus-within{outline:3px solid var(--naranja)}
-.hs-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:11px;background:var(--azul);color:#fff;font-weight:700;font-size:.9rem;display:inline-grid;place-items:center}
-.hs-btn:hover{background:var(--azul-dk)}.hs-btn:focus-visible{outline:3px solid var(--naranja)}
 td .tl{max-width:210px}
-@media (min-width:760px){.hsearch{max-width:640px;margin-top:14px}}
 
 /* Barra inferior */
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--gris-20);box-shadow:0 -6px 20px rgba(0,82,140,.12);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:var(--sb)}
@@ -227,7 +220,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  .drawer-foot .btn{flex:1}.drawer-foot .btn.sec{flex:0 0 34%}
 }
 @media (min-width:560px){
- .kpis{grid-template-columns:repeat(3,1fr)}
  #cards{grid-template-columns:1fr 1fr}
 }
 /* Tableta: panel lateral deslizable */
@@ -247,9 +239,10 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  .wrap{padding:0 20px}
  .s-full{display:inline}.s-short{display:none}
  .status{max-width:none;font-size:.78rem}
- .kpis{grid-template-columns:1.5fr repeat(3,1fr);gap:12px}
- .kpi.total{grid-column:auto}
- .kpi.part{min-height:100px}
+ .kpis{flex-direction:row;align-items:stretch;gap:12px}
+ .kpi.total{flex:0 0 clamp(250px,27%,310px)}
+ .kparts{flex:1;gap:12px;min-width:0}
+ .kparts .kpi.part{flex:1 1 calc((100% - (var(--cd,4) - 1)*12px)/var(--cd,4) - .5px);min-height:100px}
  .hero .wrap{padding-top:28px;padding-bottom:32px}
  .slogan-pill img{height:46px}
 }
@@ -329,11 +322,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
   <h1>Tablero de Gestión de Compromisos</h1>
   <p class="lead">Seguimiento del Plan de Gobierno, la Proclama Ciudadana y las ofertas de campaña, con responsables y prioridad por semestres.</p>
   <div class="kpis" id="kpis"></div>
-  <form class="hsearch" id="hsearch" role="search" onsubmit="return false">
-    <svg class="i"><use href="#i-search"/></svg>
-    <input type="search" id="q" placeholder="Buscar por palabra clave, código u órgano…" autocomplete="off" enterkeyhint="search" aria-label="Buscar compromisos">
-    <button type="submit" class="hs-btn" aria-label="Buscar">Buscar</button>
-  </form>
 </div></section>
 
 
@@ -345,6 +333,7 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
   <div class="side-title"><b>Filtros</b><button type="button" id="sideClear">Limpiar todo</button></div>
   <div class="fblock"><h2><svg class="i"><use href="#i-doc"/></svg>Fuente</h2><div class="src" id="src"></div></div>
   <div class="panel"><div class="fgrid">
+    <div><label for="q"><svg class="i"><use href="#i-search"/></svg>Buscar por palabra clave o código</label><input type="search" id="q" placeholder="Ej.: relleno sanitario, S16, agua…" autocomplete="off" enterkeyhint="search"></div>
     <div><label for="msBtn"><svg class="i"><use href="#i-bld"/></svg>Órganos / unidades municipales</label>
       <div class="ms" id="ms"><button type="button" class="ms-btn" id="msBtn" aria-haspopup="true" aria-expanded="false"><span class="lbl" id="msLabel">Todos los órganos y unidades</span><span class="cnt" id="msCnt" hidden></span></button>
       <div class="ms-panel" id="msPanel" hidden><input type="search" id="msSearch" placeholder="Buscar órgano o unidad…" autocomplete="off"><div class="ms-list" id="msList"></div><div class="ms-foot"><button type="button" class="btn sec" id="msClear">Quitar</button><button type="button" class="btn" id="msDone">Listo</button></div></div></div></div>
@@ -398,7 +387,24 @@ const DIM_ORDER = ["Social","Económica","Ambiental","Institucional","Control ci
 const dimRank = n => { const i=DIM_ORDER.indexOf(n); return i>=0?i:(n==="No aplica"?98:(n==="Sin clasificar"?99:50)); };
 const DIM_ICON = {"Social":"users","Económica":"trend","Ambiental":"leaf","Institucional":"bank","Control ciudadano":"eye"};
 const PREFIX_ICON = {PC:"sign",P:"mega"};
-const SRC = {Plan:["Plan de Gobierno","doc","Compromisos de las fichas del plan"],Proclama:["Proclama Ciudadana","sign","Compromisos de la Proclama 2026"],Oferta:["Ofertas de campaña","mega","Declaraciones y actas reportadas"]};
+const KNOWN = [
+  ["Plan","Plan de Gobierno","doc","Compromisos de las fichas del plan","#00528C","#FFFFFF",/^plan de gobierno/],
+  ["Proclama","Proclama Ciudadana","sign","Compromisos de la Proclama 2026","#F6A117","#202B43",/^proclama/],
+  ["Oferta","Ofertas de campaña","mega","Declaraciones y actas reportadas","#8D9DA6","#202B43",/^oferta/]
+];
+const EXTRA_COLORS = [["#202B43","#FFFFFF"],["#407DA9","#FFFFFF"],["#F9BC5C","#202B43"],["#4D566A","#FFFFFF"],["#A5C2D7","#202B43"],["#73A0C0","#202B43"]];
+let SRC = {};
+const srcKey = f => { const n=norm(f).replace(/\s+/g," ").trim(); if(!n)return "x-sin-fuente"; const k=KNOWN.find(x=>x[6].test(n)); return k?k[0]:"x-"+n.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); };
+function buildSources(rows){
+  const found=new Map();
+  rows.forEach(o=>{const k=srcKey(o.fuente); if(!found.has(k))found.set(k,String(o.fuente||"").trim()||"Sin fuente");});
+  const out={};
+  KNOWN.forEach(k=>{if(found.has(k[0]))out[k[0]]=[k[1],k[2],k[3],k[4],k[5]];});
+  let i=0;
+  found.forEach((label,k)=>{if(out[k])return; const c=EXTRA_COLORS[i++%EXTRA_COLORS.length]; out[k]=[label,"doc","Compromisos de esta fuente",c[0],c[1]];});
+  SRC=out;
+}
+const srcStyle = k => { const m=SRC[k]||["","doc","","#8D9DA6","#202B43"]; return `--src-bg:${m[3]};--src-fg:${m[4]}`; };
 let DATA = [], lastOK = 0, loading = false;
 const state = {fuentes:new Set(), orgs:new Set(), ext:"", dim:"", sem:"", q:"", all:false};
 const $ = id => document.getElementById(id);
@@ -406,7 +412,6 @@ const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const split = s => String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
 const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const fkey = f => norm(f).startsWith("plan")?"Plan":norm(f).startsWith("proclama")?"Proclama":"Oferta";
 const isNA = x => norm(x)==="no aplica";
 const isMobile = () => matchMedia("(max-width:1099px)").matches;
 const hhmm = () => new Date().toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"});
@@ -448,12 +453,12 @@ function semsOf(txt){
 }
 function prep(rows){
   DATA=rows.map(o=>({...o,
-    _f:fkey(o.fuente), _px:(String(o.codigo).toUpperCase().match(/^(PC|P|S|E|A|I|C)\d/)||[,""])[1],
+    _f:srcKey(o.fuente), _px:(String(o.codigo).toUpperCase().match(/^(PC|P|S|E|A|I|C)\d/)||[,""])[1],
     _dim:(o.dimensiones||"").trim()||"Sin clasificar",
     _org:split(o.organos_municipales).filter(x=>!isNA(x)), _ext:split(o.actores_externos).filter(x=>!isNA(x)),
     _sems:semsOf(o.prioridad_semestres),
     _txt:norm([o.codigo,o.compromiso,o.dimensiones,o.fuente,o.detalle_fuente,o.organos_municipales,o.actores_externos,o.prioridad_semestres].join(" "))}));
-  buildControls(); render();
+  buildSources(DATA); buildControls(); render();
 }
 
 /* ---------- Controles ---------- */
@@ -470,13 +475,13 @@ function buildControls(){
   fillSelect($("selDim"),"Todas las dimensiones",Object.keys(dm).sort((a,b)=>dimRank(a)-dimRank(b)||s(a,b)).map(k=>[`${k} (${dm[k]})`,k]));
   fillSelect($("selSem"),"Todos los semestres",SEMS.map(x=>[x,x]));
   if(DATA.length){
-    [...state.orgs].forEach(x=>{if(!o[x])state.orgs.delete(x);});
+    [...state.orgs].forEach(x=>{if(!o[x])state.orgs.delete(x);}); [...state.fuentes].forEach(k=>{if(!SRC[k])state.fuentes.delete(k);});
     if(state.ext&&!e[state.ext])state.ext=""; if(state.dim&&!dm[state.dim])state.dim="";
   }
   $("selExt").value=state.ext; $("selDim").value=state.dim; $("selSem").value=state.sem;
   syncOrgUI();
   const c=cnt(DATA.map(d=>d._f));
-  $("src").innerHTML=Object.keys(SRC).map(k=>`<button type="button" class="card c-${k}" data-f="${k}" aria-pressed="${state.fuentes.has(k)}"><span class="ic">${ic(SRC[k][1])}</span><span><h3>${SRC[k][0]}</h3><p>${SRC[k][2]}</p></span><span class="n">${c[k]||0}</span></button>`).join("");
+  $("src").innerHTML=Object.keys(SRC).map(k=>`<button type="button" class="card" style="${srcStyle(k)}" data-f="${k}" aria-pressed="${state.fuentes.has(k)}"><span class="ic">${ic(SRC[k][1])}</span><span><h3>${esc(SRC[k][0])}</h3><p>${esc(SRC[k][2])}</p></span><span class="n">${c[k]||0}</span></button>`).join("");
   document.querySelectorAll(".card").forEach(b=>b.onclick=()=>toggleFuente(b.dataset.f));
 }
 function filtered(skip){
@@ -509,7 +514,7 @@ function closeMs(){
 /* ---------- Presentación ---------- */
 function activeList(){
   const a=[];
-  state.fuentes.forEach(k=>a.push(["f:"+k,SRC[k][0]]));
+  state.fuentes.forEach(k=>{if(SRC[k])a.push(["f:"+k,SRC[k][0]]);});
   state.orgs.forEach(x=>a.push(["o:"+x,x]));
   if(state.ext)a.push(["ext",state.ext]);
   if(state.dim)a.push(["dim","Dimensión: "+state.dim]);
@@ -534,8 +539,8 @@ function cardHtml(d){
   const dimShow=!isNA(d._dim)&&d._dim!=="Sin clasificar";
   const extHtml=chips(d._ext,"ext");
   const semHtml=split(d.prioridad_semestres).map(x=>`<span>${esc(x)}</span>`).join("")||'<span class="det">Sin semestres consignados</span>';
-  return `<article class="cm s-${d._f}">
-  <div class="cm-top"><span class="src-b t-${d._f}">${SRC[d._f][0]}</span><span class="cod">${esc(d.codigo)}</span></div>
+  return `<article class="cm" style="${srcStyle(d._f)}">
+  <div class="cm-top"><span class="src-b">${esc(SRC[d._f][0])}</span><span class="cod">${esc(d.codigo)}</span></div>
   <h3 class="cm-t">${esc(d.compromiso)}</h3>
   <div class="cm-meta">${dimShow?`<span class="meta">${ic("grid")}${esc(d._dim)}</span>`:""}${d.detalle_fuente?`<span class="meta">${ic("doc")}${esc(d.detalle_fuente)}</span>`:""}</div>
   <div><span class="lbl">Responsables</span>${d._org.length?chips(d._org,"org"):'<span class="det">Órgano no especificado</span>'}</div>
@@ -551,18 +556,19 @@ function rowHtml(d){
   const dimShow=!isNA(d._dim)&&d._dim!=="Sin clasificar";
   return `<tr>
   <td class="cmp">${esc(d.compromiso)}<span class="cmp-dim"><span class="cod">${esc(d.codigo)}</span>${dimShow?` · ${esc(d._dim)}`:""}</span></td>
-  <td><span class="src-b t-${d._f}">${SRC[d._f][0]}</span>${d.detalle_fuente?`<span class="det">${esc(d.detalle_fuente)}</span>`:""}</td>
+  <td><span class="src-b" style="${srcStyle(d._f)}">${esc(SRC[d._f][0])}</span>${d.detalle_fuente?`<span class="det">${esc(d.detalle_fuente)}</span>`:""}</td>
   <td>${d._org.length?`<span class="lbl">Órganos municipales</span>`+chips(d._org,"org"):""}${d._ext.length?`<span class="lbl">Actores externos</span>`+chips(d._ext,"ext"):""}</td>
   <td><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div>${split(d.prioridad_semestres).map(s=>`<span class="det">${esc(s)}</span>`).join("")}</td>
   </tr>`;
 }
 function welcomeHtml(){
   const c=cnt(DATA.map(d=>d._f));
-  return `<span class="w-ic">${ic("filter")}</span><h2>¿Qué compromisos desea revisar?</h2><p>Elija una fuente, un órgano o escriba una palabra clave en el buscador. Los compromisos aparecerán aquí.</p>
-  <div class="w-grp"><span class="lbl">Por fuente</span><div class="w-btns">${Object.keys(SRC).map(k=>`<button type="button" class="btn sec w-b" data-wf="${k}">${ic(SRC[k][1])}<span>${SRC[k][0]}</span><b>${c[k]||0}</b></button>`).join("")}</div></div>
+  return `<span class="w-ic">${ic("filter")}</span><h2>¿Qué compromisos desea revisar?</h2><p>Elija una fuente o un órgano, o busque por palabra clave en el panel de filtros. Los compromisos aparecerán aquí.</p>
+  <div class="w-grp"><span class="lbl">Por fuente</span><div class="w-btns">${Object.keys(SRC).map(k=>`<button type="button" class="btn sec w-b" data-wf="${k}">${ic(SRC[k][1])}<span>${esc(SRC[k][0])}</span><b>${c[k]||0}</b></button>`).join("")}</div></div>
   <div class="w-grp"><span class="lbl">Por órgano o unidad</span><div class="w-btns"><button type="button" class="btn w-b" id="wOrg">${ic("bld")}<span>Elegir órgano o unidad</span></button></div></div>
   <button type="button" class="w-all" id="wAll">Ver los ${DATA.length} compromisos</button>`;
 }
+const colsFor=(n,cap)=>{if(n<=cap)return Math.max(1,n);const rows=Math.ceil(n/cap);return Math.ceil(n/rows);};
 function render(){
   const L=filtered();
   if(A0())state.all=false;
@@ -581,8 +587,9 @@ function render(){
   const base=filtered("fuentes"), cc=k=>base.filter(d=>d._f===k).length;
   const TOT=welcome?DATA.length:L.length;
   const pct=n=>base.length?Math.round(n/base.length*100)+"%":"0%";
-  $("kpis").innerHTML=`<button type="button" class="kpi total" data-kf="__all" aria-label="Total de compromisos: ${TOT}. Ver todos"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${TOT}</b><span class="k-sum">= Plan + Proclama + Campaña</span></div></button>`+
-    [["doc","Plan de Gobierno","Plan"],["sign","Proclama Ciudadana","Proclama"],["mega","Ofertas de campaña","Oferta"]].map(([i,a,k])=>`<button type="button" class="kpi part" data-kf="${k}" aria-pressed="${state.fuentes.has(k)}" aria-label="${a}: ${cc(k)} compromisos. Filtrar"><span class="ic">${ic(i)}</span><b>${cc(k)}</b><span class="n">${a}</span><small>${pct(cc(k))} del total</small></button>`).join("");
+  const keys=Object.keys(SRC), nS=keys.length;
+  $("kpis").innerHTML=`<button type="button" class="kpi total" data-kf="__all" aria-label="Total de compromisos: ${TOT}. Ver todos"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${TOT}</b><span class="k-sum">${nS?"Suma de "+nS+" fuente"+(nS===1?"":"s"):"Sin fuentes registradas"}</span></div></button>`+
+    `<div class="kparts" style="--cm:${colsFor(nS,3)};--cd:${colsFor(nS,4)}">`+keys.map(k=>`<button type="button" class="kpi part" data-kf="${esc(k)}" aria-pressed="${state.fuentes.has(k)}" aria-label="${esc(SRC[k][0])}: ${cc(k)} compromisos. Filtrar"><span class="ic">${ic(SRC[k][1])}</span><b>${cc(k)}</b><span class="n">${esc(SRC[k][0])}</span><small>${pct(cc(k))} del total</small></button>`).join("")+`</div>`;
   document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",state.fuentes.has(b.dataset.f)));
   const A=activeList();
   const bd=$("badge"); bd.textContent=A.length; bd.hidden=!A.length;
@@ -652,7 +659,7 @@ function syncURL(){
   }catch(e){}
 }
 function applyURL(){
-  (qp.get("f")||"").split(",").forEach(k=>{if(SRC[k])state.fuentes.add(k);});
+  (qp.get("f")||"").split(",").filter(Boolean).forEach(k=>state.fuentes.add(k));
   (qp.get("o")||"").split("~").filter(Boolean).forEach(x=>state.orgs.add(x));
   state.ext=qp.get("ext")||""; state.dim=qp.get("dim")||""; state.sem=SEMS.includes(qp.get("sem"))?qp.get("sem"):""; state.q=qp.get("q")||""; state.all=qp.get("all")==="1";
   $("q").value=state.q;
@@ -726,9 +733,8 @@ $("msSearch").oninput=e=>{const q=norm(e.target.value);document.querySelectorAll
 document.addEventListener("click",e=>{if(!$("ms").contains(e.target))closeMs();});
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeMs();closeDrawer(false);}});
 $("q").oninput=e=>setQ(e.target.value);
-$("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();if(state.q)scrollToResults();}};
-$("hsearch").onsubmit=e=>{e.preventDefault();$("q").blur();if(state.q)scrollToResults();return false;};
-$("q").onsearch=()=>{setQ($("q").value);};
+$("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}};
+$("q").onchange=()=>userChanged();
 $("selExt").onchange=e=>{state.ext=e.target.value;userChanged();};
 $("selDim").onchange=e=>{state.dim=e.target.value;userChanged();};
 $("selSem").onchange=e=>{state.sem=e.target.value;userChanged();};
