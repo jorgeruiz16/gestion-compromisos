@@ -193,7 +193,7 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .w-b b{background:var(--celeste-35);color:var(--azul);border-radius:999px;padding:1px 10px;font-size:.8rem}
 .w-all{all:unset;cursor:pointer;margin-top:18px;color:var(--azul);font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;padding:10px 12px;border-radius:10px}
 .w-all:hover{background:var(--celeste-20)}
-.is-welcome .acts{display:none}
+.is-welcome .res-head{display:none}
 @media (min-width:760px){.welcome{padding:36px 24px}.w-btns{grid-template-columns:repeat(3,1fr)}.w-btns:has(#wOrg){grid-template-columns:minmax(0,320px);justify-content:center}}
 @media print{.welcome{display:none!important}}
 
@@ -382,7 +382,7 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 <section id="results" aria-label="Compromisos">
   <div id="resultados"></div>
   <div class="res-head">
-    <div class="count" id="countBox"><span id="count" aria-live="polite"></span><small id="countSub">Ordenados según la matriz</small></div>
+    <div class="count" id="countBox"><span id="count" aria-live="polite"></span><small>Ordenados según la matriz</small></div>
     <div class="acts">
       <button class="btn sec sm" id="btnCsv" type="button"><svg class="i"><use href="#i-down"/></svg>CSV</button>
       <button class="btn sm" id="btnPrint" type="button"><svg class="i"><use href="#i-print"/></svg>Imprimir / PDF</button>
@@ -613,8 +613,7 @@ function render(){
     $("empty").hidden=L.length>0;
     if(!L.length)$("empty").innerHTML=`${ic("search")}<p><b>No hay compromisos con esos filtros.</b></p><p class="det">Quite algún filtro para ampliar la búsqueda.</p>`;
   }
-  $("count").textContent=welcome?`${DATA.length} compromisos registrados`:`${L.length} de ${DATA.length} compromisos`;
-  $("countSub").textContent=welcome?"Elija un filtro para ver el detalle":"Ordenados según la matriz";
+  $("count").textContent=welcome?"":`${L.length} de ${DATA.length} compromisos`;
   $("drawerApply").textContent=`Ver ${L.length} compromiso${L.length===1?"":"s"}`;
   const base=filtered("fuentes"), cc=k=>base.filter(d=>d._f===k).length;
   const TOT=welcome?DATA.length:L.length;

@@ -1,4 +1,4 @@
-# Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · versión 4.2
+# Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · versión 4.2.1
 
 Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se actualiza sola desde Google Sheets.
 
@@ -31,12 +31,12 @@ Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se 
 ## Privacidad
 Cualquiera con el enlace de la página o de la hoja puede ver su contenido. Publique solo información que pueda difundirse.
 
-## Cambios de la versión 4.2
+## Cambios de la versión 4.2.1
 - Nuevo nombre: Tablero de Gestión de Compromisos (subtítulo: Gobierno Provincial 2027–2030).
 - Se eliminó la sección de estadísticas («Panorama de compromisos») para simplificar la presentación.
 - En celular, la tarjeta muestra código, fuente, compromiso, dimensión, página y responsables; «Ver ficha completa» incluye órganos municipales, actores externos e intervención por semestres.
 
-## Cambios de la versión 4.2
+## Cambios de la versión 4.2.1
 - El código de cada compromiso pasó a un texto pequeño y gris; el protagonismo lo tiene el título. En la tabla desapareció la columna «Código» (el código sigue en la búsqueda).
 - La primera pantalla ya no lista los compromisos: muestra una guía para elegir fuente, órgano o palabra clave, con la opción «Ver los N compromisos». Al quitar el último filtro se vuelve a esa pantalla.
 - El enlace compartido conserva los filtros (`?f=`, `?o=`, `?q=`…) y la opción de ver todos (`?all=1`).
