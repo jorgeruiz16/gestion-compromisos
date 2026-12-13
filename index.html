@@ -74,7 +74,6 @@ button{font-family:inherit}
 .kpi.part small{font-size:.64rem;color:#BFD9EC;margin-top:auto}
 .kpi.part[aria-pressed=true]{background:var(--celeste);border-color:var(--celeste);color:var(--navy)}
 .kpi.part[aria-pressed=true] .ic{color:var(--azul)}.kpi.part[aria-pressed=true] small{color:var(--navy-75)}
-.kpi-hint{margin-top:10px;font-size:.76rem;color:#BFD9EC}
 
 .sec{margin:22px 0}
 .det{display:block;font-size:.78rem;color:var(--navy-55)}
@@ -130,15 +129,6 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 
 /* Resultados */
 #resultados{scroll-margin-top:68px}
-.res-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
-.count{font-size:1.15rem;font-weight:800;color:var(--navy)}
-.count small{display:block;font-size:.74rem;font-weight:500;color:var(--navy-55)}
-.acts{display:flex;gap:8px}
-.acts .btn{flex:1}
-.qbar{position:sticky;top:var(--appbar);z-index:40;background:var(--fondo);padding:8px 0;margin:0 -14px 6px;padding-left:14px;padding-right:14px}
-.qbox{position:relative}
-.qbox .i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--azul);pointer-events:none}
-.qbox input{padding-left:40px;border-radius:14px;box-shadow:var(--sh);border-color:var(--azul-35)}
 .actives{display:flex;gap:8px;margin:2px 0 12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;align-items:center}
 .actives::-webkit-scrollbar{display:none}
 .pill{flex:0 0 auto;display:inline-flex;gap:6px;align-items:center;background:var(--azul);color:#fff;border-radius:999px;padding:4px 5px 4px 12px;font-size:.8rem;max-width:80vw}
@@ -166,7 +156,6 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .tl span{height:10px;border-radius:3px;background:var(--azul-20)}
 .tl span.on{background:var(--azul)}
 .yl{display:grid;grid-template-columns:repeat(4,1fr);font-size:.62rem;color:var(--navy-55);margin-top:3px}
-.rng{font-size:.8rem;font-weight:700;color:var(--azul);margin-top:5px}
 .cm-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;border-radius:12px;background:var(--celeste-20);color:var(--azul);font-weight:700;font-size:.88rem}
 .cm-more summary::-webkit-details-marker{display:none}
 .cm-more summary .i{transition:transform .2s}
@@ -193,9 +182,18 @@ select:focus,input:focus{border-color:var(--azul);outline:3px solid var(--celest
 .w-b b{background:var(--celeste-35);color:var(--azul);border-radius:999px;padding:1px 10px;font-size:.8rem}
 .w-all{all:unset;cursor:pointer;margin-top:18px;color:var(--azul);font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;padding:10px 12px;border-radius:10px}
 .w-all:hover{background:var(--celeste-20)}
-.is-welcome .res-head{display:none}
 @media (min-width:760px){.welcome{padding:36px 24px}.w-btns{grid-template-columns:repeat(3,1fr)}.w-btns:has(#wOrg){grid-template-columns:minmax(0,320px);justify-content:center}}
 @media print{.welcome{display:none!important}}
+
+.hsearch{position:relative;margin-top:12px;display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.18);padding:4px 4px 4px 14px;gap:8px}
+.hsearch>.i{color:var(--azul);font-size:1.2rem}
+.hsearch input{border:0;outline:0;box-shadow:none;min-height:46px;padding:0;background:transparent;flex:1;min-width:0;font-size:16px;color:var(--navy)}
+.hsearch input:focus{outline:0;border:0}
+.hsearch:focus-within{outline:3px solid var(--naranja)}
+.hs-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:11px;background:var(--azul);color:#fff;font-weight:700;font-size:.9rem;display:inline-grid;place-items:center}
+.hs-btn:hover{background:var(--azul-dk)}.hs-btn:focus-visible{outline:3px solid var(--naranja)}
+td .tl{max-width:210px}
+@media (min-width:760px){.hsearch{max-width:640px;margin-top:14px}}
 
 /* Barra inferior */
 #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--gris-20);box-shadow:0 -6px 20px rgba(0,82,140,.12);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:var(--sb)}
@@ -217,7 +215,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 #up{display:none}
 #toast{position:fixed;left:50%;bottom:calc(var(--tab) + var(--sb) + 14px);transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:.86rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-.printhead,.printfilters{display:none}
 
 /* Móvil: panel de filtros a pantalla completa */
 @media (max-width:759px){
@@ -255,7 +252,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  .kpi.part{min-height:100px}
  .hero .wrap{padding-top:28px;padding-bottom:32px}
  .slogan-pill img{height:46px}
- .qbar{margin:0 -20px 6px;padding-left:20px;padding-right:20px}
 }
 @media (min-width:900px){
  #cards{display:none}
@@ -265,9 +261,7 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
  td{padding:14px 12px;border-top:1px solid var(--gris-20);vertical-align:top;font-size:.9rem}
  tbody tr:nth-child(even){background:var(--celeste-20)}
  tbody tr:hover{background:var(--celeste-35)}
- td .tl{max-width:210px}.td-rng{font-size:.78rem;color:var(--azul);font-weight:700;margin-top:4px}
  td .cmp-dim{display:block;margin-top:4px;font-size:.76rem;color:var(--navy-55)}
- .qbar{display:none}
 }
 /* Escritorio: filtros fijos a la izquierda */
 @media (min-width:1100px){
@@ -289,27 +283,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 @media (max-width:360px){.kpi.part b{font-size:1.25rem}.kpi.part span.n{font-size:.66rem}.logo{height:32px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
-/* Impresión */
-@page{size:A4 landscape;margin:12mm}
-@media print{
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{background:#fff;font-size:10pt;padding:0}
- .appbar{position:static;box-shadow:none;border:0}.app-right,.banner,.kpis,.kpi-hint,.hero .lead,#tabbar,#drawer,#scrim,.qbar,.actives,.acts,#cards,#up,#toast,.skip,.slogan-pill,.res-head .count small{display:none!important}
- .hero{background:#fff;color:var(--azul)}.hero:before,.hero:after{display:none}
- .hero .wrap{padding:6px 14px}.hero h1{font-size:16pt;color:var(--azul)}.eyebrow{color:var(--navy-75)}
- .layout{display:block}
- .printhead{display:block;font-size:8pt;color:var(--navy-75);margin:4px 0}
- .printfilters{display:block;border:1px solid var(--gris);border-left:5px solid var(--naranja);padding:6px 10px;margin:6px 0;font-size:9pt}
- .tablewrap{display:block!important;box-shadow:none;border:1px solid var(--gris-35);overflow:visible}
- table{display:table!important;width:100%;border-collapse:collapse}thead{display:table-header-group}
- thead th{background:var(--azul)!important;color:#fff!important;font-size:7.5pt;padding:6px;text-align:left}
- td{font-size:8.5pt;padding:6px;border-top:1px solid var(--gris-20);vertical-align:top}
- tr{break-inside:avoid;page-break-inside:avoid}
- .tag{font-size:7pt;padding:1px 6px}
- .sec{margin:6px 0}
- footer{margin-top:10px;border-top:2px solid var(--azul)}footer:before{display:none}
- .foot{flex-direction:row;justify-content:space-between;padding:6px 14px}.foot .logos img{height:26px!important}.foot-txt{font-size:7.5pt;max-width:none}
-}
 </style>
 </head>
 <body>
@@ -356,7 +329,11 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
   <h1>Tablero de Gestión de Compromisos</h1>
   <p class="lead">Seguimiento del Plan de Gobierno, la Proclama Ciudadana y las ofertas de campaña, con responsables y prioridad por semestres.</p>
   <div class="kpis" id="kpis"></div>
-  <p class="kpi-hint">Toque una fuente para filtrar los compromisos.</p>
+  <form class="hsearch" id="hsearch" role="search" onsubmit="return false">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input type="search" id="q" placeholder="Buscar por palabra clave, código u órgano…" autocomplete="off" enterkeyhint="search" aria-label="Buscar compromisos">
+    <button type="submit" class="hs-btn" aria-label="Buscar">Buscar</button>
+  </form>
 </div></section>
 
 
@@ -371,7 +348,6 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
     <div><label for="msBtn"><svg class="i"><use href="#i-bld"/></svg>Órganos / unidades municipales</label>
       <div class="ms" id="ms"><button type="button" class="ms-btn" id="msBtn" aria-haspopup="true" aria-expanded="false"><span class="lbl" id="msLabel">Todos los órganos y unidades</span><span class="cnt" id="msCnt" hidden></span></button>
       <div class="ms-panel" id="msPanel" hidden><input type="search" id="msSearch" placeholder="Buscar órgano o unidad…" autocomplete="off"><div class="ms-list" id="msList"></div><div class="ms-foot"><button type="button" class="btn sec" id="msClear">Quitar</button><button type="button" class="btn" id="msDone">Listo</button></div></div></div></div>
-    <div><label for="q"><svg class="i"><use href="#i-search"/></svg>Buscar por código o texto</label><input type="search" id="q" placeholder="Ej.: relleno sanitario, S16, agua…" autocomplete="off" enterkeyhint="search"></div>
     <div><label for="selExt"><svg class="i"><use href="#i-globe"/></svg>Actor externo</label><select id="selExt"></select></div>
     <div><label for="selDim"><svg class="i"><use href="#i-grid"/></svg>Dimensión</label><select id="selDim"></select></div>
     <div><label for="selSem"><svg class="i"><use href="#i-cal"/></svg>Semestre</label><select id="selSem"></select></div>
@@ -381,17 +357,7 @@ footer:before{content:"";position:absolute;left:0;top:-4px;width:90px;height:4px
 
 <section id="results" aria-label="Compromisos">
   <div id="resultados"></div>
-  <div class="res-head">
-    <div class="count" id="countBox"><span id="count" aria-live="polite"></span><small>Ordenados según la matriz</small></div>
-    <div class="acts">
-      <button class="btn sec sm" id="btnCsv" type="button"><svg class="i"><use href="#i-down"/></svg>CSV</button>
-      <button class="btn sm" id="btnPrint" type="button"><svg class="i"><use href="#i-print"/></svg>Imprimir / PDF</button>
-    </div>
-  </div>
-  <div class="qbar"><div class="qbox"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q2" placeholder="Buscar compromiso, código u órgano…" autocomplete="off" enterkeyhint="search" aria-label="Buscar compromisos"></div></div>
   <div class="actives" id="actives" aria-live="polite"></div>
-  <div class="printhead" id="printHead"></div>
-  <div class="printfilters" id="printFilters"></div>
   <div id="welcome" class="welcome" hidden></div>
   <div id="cards"></div>
   <div class="tablewrap" id="tablewrap"><table>
@@ -519,7 +485,7 @@ function filtered(skip){
 }
 function toggleFuente(k){state.fuentes.has(k)?state.fuentes.delete(k):state.fuentes.add(k);userChanged();}
 function toggleOrg(k){state.orgs.has(k)?state.orgs.delete(k):state.orgs.add(k);syncOrgUI();userChanged();}
-function setQ(v,from){state.q=v;if(from!=="q")$("q").value=v;if(from!=="q2")$("q2").value=v;render();}
+function setQ(v){state.q=v;render();}
 
 /* Selector múltiple de órganos */
 let msChanged=false;
@@ -566,19 +532,17 @@ function chips(arr,cls,max){
 function cardHtml(d){
   const t=timeline(d);
   const dimShow=!isNA(d._dim)&&d._dim!=="Sin clasificar";
-  const extHtml=d._ext.length?chips(d._ext,"ext"):'<span class="det">No se identifican actores externos</span>';
-  const orgHtml=d._org.length?chips(d._org,"org"):'<span class="det">No especificado</span>';
+  const extHtml=chips(d._ext,"ext");
   const semHtml=split(d.prioridad_semestres).map(x=>`<span>${esc(x)}</span>`).join("")||'<span class="det">Sin semestres consignados</span>';
   return `<article class="cm s-${d._f}">
   <div class="cm-top"><span class="src-b t-${d._f}">${SRC[d._f][0]}</span><span class="cod">${esc(d.codigo)}</span></div>
   <h3 class="cm-t">${esc(d.compromiso)}</h3>
   <div class="cm-meta">${dimShow?`<span class="meta">${ic("grid")}${esc(d._dim)}</span>`:""}${d.detalle_fuente?`<span class="meta">${ic("doc")}${esc(d.detalle_fuente)}</span>`:""}</div>
-  <div><span class="lbl">Responsables</span>${d._org.length?chips(d._org,"org",2):'<span class="det">Órgano no especificado</span>'}</div>
+  <div><span class="lbl">Responsables</span>${d._org.length?chips(d._org,"org"):'<span class="det">Órgano no especificado</span>'}</div>
   <details class="cm-more"><summary><span>Ver ficha completa</span>${ic("chev")}</summary>
    <div class="more-body">
-    <div><span class="more-label">Órganos municipales</span>${orgHtml}</div>
-    <div><span class="more-label">Actores externos</span>${extHtml}</div>
-    <div><span class="more-label">Intervención por semestres</span><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div><div class="rng">${esc(t.rng)}${t.n>1?` · ${t.n} semestres`:""}</div><div class="sem-list" style="margin-top:8px">${semHtml}</div></div>
+    ${d._ext.length?`<div><span class="more-label">Actores externos</span>${extHtml}</div>`:""}
+    <div><span class="more-label">Intervención por semestres</span><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div><div class="sem-list" style="margin-top:8px">${semHtml}</div></div>
    </div></details>
 </article>`;
 }
@@ -589,7 +553,7 @@ function rowHtml(d){
   <td class="cmp">${esc(d.compromiso)}<span class="cmp-dim"><span class="cod">${esc(d.codigo)}</span>${dimShow?` · ${esc(d._dim)}`:""}</span></td>
   <td><span class="src-b t-${d._f}">${SRC[d._f][0]}</span>${d.detalle_fuente?`<span class="det">${esc(d.detalle_fuente)}</span>`:""}</td>
   <td>${d._org.length?`<span class="lbl">Órganos municipales</span>`+chips(d._org,"org"):""}${d._ext.length?`<span class="lbl">Actores externos</span>`+chips(d._ext,"ext"):""}</td>
-  <td><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div><div class="td-rng">${esc(t.rng)}</div>${split(d.prioridad_semestres).map(s=>`<span class="det">${esc(s)}</span>`).join("")}</td>
+  <td><div class="tl" aria-hidden="true">${t.grid}</div><div class="yl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div>${split(d.prioridad_semestres).map(s=>`<span class="det">${esc(s)}</span>`).join("")}</td>
   </tr>`;
 }
 function welcomeHtml(){
@@ -613,7 +577,6 @@ function render(){
     $("empty").hidden=L.length>0;
     if(!L.length)$("empty").innerHTML=`${ic("search")}<p><b>No hay compromisos con esos filtros.</b></p><p class="det">Quite algún filtro para ampliar la búsqueda.</p>`;
   }
-  $("count").textContent=welcome?"":`${L.length} de ${DATA.length} compromisos`;
   $("drawerApply").textContent=`Ver ${L.length} compromiso${L.length===1?"":"s"}`;
   const base=filtered("fuentes"), cc=k=>base.filter(d=>d._f===k).length;
   const TOT=welcome?DATA.length:L.length;
@@ -626,9 +589,6 @@ function render(){
   $("actives").innerHTML=(state.all&&!A.length)?`<span class="pill"><span>Todos los compromisos</span><button type="button" data-k="all" aria-label="Quitar: todos los compromisos">${ic("x")}</button></span>`:A.length?A.map(([k,t])=>`<span class="pill"><span>${esc(t)}</span><button type="button" data-k="${esc(k)}" aria-label="Quitar filtro ${esc(t)}">${ic("x")}</button></span>`).join("")+`<button class="btn sec sm" id="btnClear" type="button">Limpiar todo</button>`:"";
   document.querySelectorAll(".pill button").forEach(b=>b.onclick=()=>{removeFilter(b.dataset.k);});
   const bc=$("btnClear"); if(bc)bc.onclick=clearAll;
-  const now=new Date().toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"});
-  $("printHead").textContent=`Municipalidad Provincial de Chachapoyas · Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · Impreso el ${now}`;
-  $("printFilters").innerHTML=`<b>Filtros aplicados:</b> ${A.length?A.map(x=>esc(x[1])).join(" · "):"ninguno (todos los compromisos)"} — <b>${L.length}</b> de ${DATA.length} compromisos.`;
   syncURL();
 }
 function removeFilter(k){
@@ -638,12 +598,12 @@ function removeFilter(k){
   else if(k==="ext"){state.ext="";$("selExt").value="";}
   else if(k==="dim"){state.dim="";$("selDim").value="";}
   else if(k==="sem"){state.sem="";$("selSem").value="";}
-  else if(k==="q"){state.q="";$("q").value="";$("q2").value="";}
+  else if(k==="q"){state.q="";$("q").value="";}
   render();
 }
 function clearAll(){
   state.fuentes.clear();state.orgs.clear();state.ext=state.dim=state.sem=state.q="";state.all=false;
-  $("q").value="";$("q2").value="";$("selExt").value=$("selDim").value=$("selSem").value="";syncOrgUI();
+  $("q").value="";$("selExt").value=$("selDim").value=$("selSem").value="";syncOrgUI();
   render();
 }
 
@@ -695,7 +655,7 @@ function applyURL(){
   (qp.get("f")||"").split(",").forEach(k=>{if(SRC[k])state.fuentes.add(k);});
   (qp.get("o")||"").split("~").filter(Boolean).forEach(x=>state.orgs.add(x));
   state.ext=qp.get("ext")||""; state.dim=qp.get("dim")||""; state.sem=SEMS.includes(qp.get("sem"))?qp.get("sem"):""; state.q=qp.get("q")||""; state.all=qp.get("all")==="1";
-  $("q").value=state.q;$("q2").value=state.q;
+  $("q").value=state.q;
 }
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2400);}
 async function share(){
@@ -747,13 +707,6 @@ async function load(){
   }
   btn.disabled=false; btn.classList.remove("spin"); loading=false;
 }
-function downloadCSV(){
-  const L=filtered(), H=["codigo","compromiso","dimensiones","fuente","detalle_fuente","organos_municipales","actores_externos","prioridad_semestres"];
-  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const csv="\uFEFF"+[H.join(",")].concat(L.map(d=>H.map(h=>q(d[h])).join(","))).join("\r\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download="tablero_compromisos_filtrado.csv"; document.body.appendChild(a); a.click(); a.remove();
-}
 
 /* ---------- Eventos ---------- */
 $("kpis").onclick=e=>{
@@ -772,18 +725,15 @@ $("msList").onchange=e=>{const i=e.target; if(i.type!=="checkbox")return; i.chec
 $("msSearch").oninput=e=>{const q=norm(e.target.value);document.querySelectorAll("#msList .ms-item").forEach(l=>{l.style.display=norm(l.textContent).includes(q)?"":"none";});};
 document.addEventListener("click",e=>{if(!$("ms").contains(e.target))closeMs();});
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeMs();closeDrawer(false);}});
-$("q").oninput=e=>setQ(e.target.value,"q");
-$("q").onchange=()=>userChanged();
-$("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}};
-$("q2").oninput=e=>setQ(e.target.value,"q2");
-$("q2").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}};
+$("q").oninput=e=>setQ(e.target.value);
+$("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();if(state.q)scrollToResults();}};
+$("hsearch").onsubmit=e=>{e.preventDefault();$("q").blur();if(state.q)scrollToResults();return false;};
+$("q").onsearch=()=>{setQ($("q").value);};
 $("selExt").onchange=e=>{state.ext=e.target.value;userChanged();};
 $("selDim").onchange=e=>{state.dim=e.target.value;userChanged();};
 $("selSem").onchange=e=>{state.sem=e.target.value;userChanged();};
 $("btnReload").onclick=()=>load();
 $("btnShare").onclick=share;
-$("btnCsv").onclick=downloadCSV;
-$("btnPrint").onclick=()=>window.print();
 $("openFilters").onclick=openDrawer;
 $("scrim").onclick=()=>closeDrawer(false);
 $("drawerClose").onclick=()=>closeDrawer(false);
@@ -797,7 +747,6 @@ addEventListener("scroll",()=>up.classList.toggle("show",scrollY>700),{passive:t
 if(CONFIG.REFRESH_MIN>0)setInterval(()=>{if(document.visibilityState==="visible")load();},CONFIG.REFRESH_MIN*60000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-lastOK>60000)load();});
 addEventListener("online",()=>load());
-addEventListener("beforeprint",render);
 
 applyURL();
 prep([]);

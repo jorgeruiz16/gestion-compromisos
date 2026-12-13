@@ -1,4 +1,4 @@
-# Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · versión 4.2.1
+# Tablero de Gestión de Compromisos · Gobierno Provincial 2027–2030 · versión 4.3
 
 Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se actualiza sola desde Google Sheets.
 
@@ -26,17 +26,21 @@ Aplicación web estática (HTML/CSS/JS), diseñada primero para celular, que se 
 - Tableta: panel de filtros lateral. Escritorio: filtros fijos a la izquierda y tabla.
 - «Compartir»: genera un enlace que conserva los filtros (ej.: los compromisos de un órgano) para enviarlo por WhatsApp.
 - Al aplicar un filtro, la página baja al inicio de la lista de compromisos.
-- Impresión A4 horizontal con logo, fecha y filtros aplicados.
 
 ## Privacidad
 Cualquiera con el enlace de la página o de la hoja puede ver su contenido. Publique solo información que pueda difundirse.
 
-## Cambios de la versión 4.2.1
+## Cambios de la versión 4.3
 - Nuevo nombre: Tablero de Gestión de Compromisos (subtítulo: Gobierno Provincial 2027–2030).
 - Se eliminó la sección de estadísticas («Panorama de compromisos») para simplificar la presentación.
 - En celular, la tarjeta muestra código, fuente, compromiso, dimensión, página y responsables; «Ver ficha completa» incluye órganos municipales, actores externos e intervención por semestres.
 
-## Cambios de la versión 4.2.1
+## Cambios de la versión 4.3
 - El código de cada compromiso pasó a un texto pequeño y gris; el protagonismo lo tiene el título. En la tabla desapareció la columna «Código» (el código sigue en la búsqueda).
 - La primera pantalla ya no lista los compromisos: muestra una guía para elegir fuente, órgano o palabra clave, con la opción «Ver los N compromisos». Al quitar el último filtro se vuelve a esa pantalla.
 - El enlace compartido conserva los filtros (`?f=`, `?o=`, `?q=`…) y la opción de ver todos (`?all=1`).
+
+## Cambios de la versión 4.3
+- Se eliminaron la descarga de CSV, el botón Imprimir/PDF, el estilo de impresión y el contador «N de N compromisos».
+- El buscador está en la portada, bajo los botones de fuente. Se aplica al escribir y, con Enter o «Buscar», la página baja a los resultados.
+- Tarjeta móvil: los responsables aparecen solo en la primera vista; la ficha completa trae únicamente actores externos (si hay) e intervención por semestres.
